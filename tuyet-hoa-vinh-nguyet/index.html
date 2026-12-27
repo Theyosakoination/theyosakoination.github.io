@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Món quà tinh thần dành cho Tokyo Hanabi, dệt nên từ ký ức, hình ảnh và tình cảm của những người từng gắn bó. Dự án bởi The Yosakoi Nation.">
+<meta property="og:title" content="雪華永月 — Tuyết Hoa Vĩnh Nguyệt">
+<meta property="og:description" content="Món quà tinh thần dành cho Tokyo Hanabi, dệt nên từ ký ức, hình ảnh và tình cảm của những người từng gắn bó. Dự án bởi The Yosakoi Nation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://theyosakoination.github.io/tuyet-hoa-vinh-nguyet/">
+<meta property="og:image" content="https://theyosakoination.github.io/tuyet-hoa-vinh-nguyet/memories/ysf2025-01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>雪華永月 — Tuyết Hoa Vĩnh Nguyệt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Shippori+Mincho:wght@400;500;600&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Nền xanh nước biển dịu (slate blue, xám hơn và nhạt hơn màu navy/xanh dương của áo diễn) — một bảng màu cho cả chế độ sáng/tối */
+  color-scheme:dark;
+  --snow:#F8F7F3;--sakura:#E9B8C7;--silver:#C5C8D5;--gold:#B49355;
+  --bg:#48607E;
+  --deep:#2C3C55;
+  --paper:#fbf7ef;
+  --ink:#f6f1e7;
+  --mute:#dfe5ee;
+  --line:rgba(255,255,255,.22);
+  --blush:rgba(233,184,199,.16);
+  --mist:#425A77;
+  --goldt:#f3dfb5;
+  --night:#25212b;
+  --serif:"Cormorant Garamond","Shippori Mincho","Times New Roman",serif;
+  --jp:"Shippori Mincho","Yu Mincho","Hiragino Mincho ProN",serif;
+  --sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);font-weight:300;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-weight:500;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.jp{font-family:var(--jp)}
+.band{padding-block:clamp(64px,9vw,128px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+[hidden]{display:none!important}
+html[lang=vi] .ja-only,html[lang=ja] .vi-only{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Hoa văn sóng seigaiha chìm — một kiểu thống nhất cho mọi phần (cùng kích thước, cùng độ mờ); màu nét theo nền (--wave) */
+.seig{position:relative;isolation:isolate;--wave:rgba(255,255,255,.055)}
+.seig::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--wave);-webkit-mask:url(bg/seigaiha.webp) repeat center top/320px auto;mask:url(bg/seigaiha.webp) repeat center top/320px auto}
+#home.seig,#forever.seig{--wave:rgba(255,255,255,.05)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:20px;padding:12px max(4vw,16px);transition:background .4s,box-shadow .4s;color:#f1ece2}
+nav.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.logo{font:500 20px var(--jp);letter-spacing:.12em;color:inherit;text-decoration:none;margin-right:auto}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav ul a{color:inherit;text-decoration:none;font-size:13px;letter-spacing:.06em;opacity:.85;padding:10px 0;display:block}
+nav ul a:hover{opacity:1;color:var(--gold)}
+nav ul .nsns{display:flex;align-items:center;gap:2px;margin-left:4px;padding-left:14px;border-left:1px solid currentColor}
+nav ul .nsns a{width:34px;height:34px;padding:0;display:grid;place-items:center;border-radius:50%}
+nav ul .nsns a:hover{background:rgba(255,255,255,.14)}
+nav ul .nsns svg{width:17px;height:17px;fill:currentColor}
+.lang{display:flex;border:1px solid currentColor;border-radius:99px;opacity:.85}
+.lang button{background:none;border:0;padding:4px 10px;font-size:12px;cursor:pointer;min-height:32px;border-radius:99px}
+.lang button[aria-pressed=true]{background:var(--gold);color:#fff}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger i{display:block;width:22px;height:1px;background:currentColor;margin:6px auto}
+@media(max-width:980px){
+  .burger{display:block}
+  nav ul{position:fixed;inset:64px 12px auto;flex-direction:column;gap:0;background:var(--deep);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:8px 20px;box-shadow:0 20px 50px #0002;display:none}
+  nav ul.open{display:flex}
+  nav ul a{font-size:15px;padding:13px 0;border-bottom:1px solid var(--line)}
+  nav ul li:last-child a{border:0}
+  nav ul .nsns{margin:0;padding:12px 0 6px;border-left:0;justify-content:center;gap:12px}
+  nav ul li.nsns a{width:44px;height:44px;border:1px solid var(--line)}
+  nav ul .nsns svg{width:20px;height:20px}
+}
+
+/* hero */
+#home{position:relative;min-height:100svh;background:linear-gradient(#22304a 0%,#2C3C55 45%,#3d5372 80%,#48607E 100%);color:#f3eee5;overflow:hidden;display:grid;align-items:center}
+.moon{position:absolute;right:9vw;top:12vh;width:clamp(200px,32vw,440px);aspect-ratio:1;will-change:transform}
+.moon .glow{position:absolute;inset:-45%;border-radius:50%;background:radial-gradient(closest-side,#fff8e955,#f5ecdc22 55%,transparent);animation:breathe 7s ease-in-out infinite}
+.moon .disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fffdf6,#f1ece4 45%,#d6d3dc 85%,#c5c8d5);box-shadow:0 0 60px #fff6e340,inset -18px -14px 40px #b9b3c255}
+.moon .disc::before,.moon .disc::after{content:"";position:absolute;border-radius:50%;background:#c9c4cf;opacity:.28}
+.moon .disc::before{width:22%;height:18%;left:52%;top:30%}
+.moon .disc::after{width:13%;height:11%;left:30%;top:58%}
+@keyframes breathe{50%{opacity:.6}}
+.branch{position:absolute;right:-2vw;top:-2vh;width:clamp(320px,58vw,860px);pointer-events:none}
+.hills{position:absolute;inset:auto 0 0;width:100%;height:34vh;will-change:transform}
+.hero-tx{position:relative;z-index:3;padding:120px max(7vw,20px) 120px;max-width:760px}
+.eyebrow{font:400 13px var(--sans);letter-spacing:.32em;color:#e0cfa8;margin:0 0 22px}
+.title{font:500 clamp(60px,11vw,150px)/1 var(--jp);letter-spacing:.04em;white-space:nowrap;margin:0;color:#e7d6ad;text-shadow:0 0 40px #e7d6ad33}
+.title span{display:inline-block}
+
+.romaji{font:500 clamp(18px,2.3vw,26px) var(--serif);letter-spacing:.38em;margin:18px 0 34px;color:#f3eee5}
+.tag-jp{font:400 clamp(17px,2vw,22px)/1.8 var(--jp);margin:0;color:#f3eee5}
+.tag-vi{font:italic 400 clamp(17px,1.9vw,21px)/1.6 var(--serif);color:#d7d2dc;margin:6px 0 30px}
+.motto{font:500 clamp(20px,2.4vw,28px) var(--serif);color:var(--sakura);margin:0}
+.by{margin:18px 0 0;font-size:13px;letter-spacing:.14em;color:#d8cfbd;opacity:.9}
+.fby{margin:0 0 8px;font-size:14px;letter-spacing:.06em;color:#efe6d4}
+.fby b{font-weight:500}
+/* chữ hero hiện lần lượt, cách nhau 0,5s (delay gán bằng JS theo các dòng đang hiển thị) */
+.hx{opacity:0;transform:translateY(14px);animation:rise 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+
+@keyframes rise{to{opacity:1;transform:none}}
+.down{position:absolute;z-index:3;left:50%;bottom:26px;translate:-50% 0;color:#efe6d4;text-decoration:none;font-size:12px;letter-spacing:.2em;display:grid;justify-items:center;gap:8px;padding:8px}
+.down i{width:1px;height:42px;background:linear-gradient(#efe6d4,transparent);animation:drip 2.4s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:760px){
+  .moon{right:50%;translate:50% 0;top:84px;width:min(62vw,280px)}
+  .hero-tx{padding-top:calc(84px + min(62vw,280px) + 10px);text-align:center;margin:0 auto}
+  .branch{width:92vw;right:-18vw}
+}
+
+/* particles */
+.fx{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.petal{position:absolute;top:-6%;width:11px;height:8px;background:linear-gradient(135deg,#f6d6e0,#e9b8c7);border-radius:80% 0 80% 0;opacity:.85;animation:fall linear infinite}
+.flake{position:absolute;top:-4%;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.55;animation:snow linear infinite}
+@keyframes fall{to{transform:translate(-22vw,110vh) rotate(540deg)}}
+@keyframes snow{to{transform:translate(4vw,110vh)}}
+
+/* section heads */
+.kicker{font:400 15px var(--jp);color:var(--goldt);letter-spacing:.2em;margin:0 0 10px}
+.h2{font:500 clamp(34px,5vw,56px)/1.05 var(--serif);margin:0 0 14px}
+.lead{font:italic 400 clamp(19px,2.1vw,24px)/1.5 var(--serif);color:var(--mute);margin:0 0 8px;max-width:38ch}
+.sub{color:var(--mute);font-size:15px;margin:0}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1.1s ease,transform 1.1s ease}
+.reveal.in{opacity:1;transform:none}
+.demo{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);border:1px dashed var(--line);padding:6px 12px;border-radius:99px;margin-top:18px}
+.demo b{color:var(--goldt);font-weight:500}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:99px;border:1px solid var(--gold);background:var(--gold);color:#fff;font-size:14px;letter-spacing:.12em;cursor:pointer;transition:transform .3s,box-shadow .3s,background .3s;text-decoration:none}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px #b4935540}
+.btn.ghost{background:transparent;color:var(--goldt)}
+.btn.small{min-height:44px;padding:0 18px;font-size:13px;letter-spacing:.06em}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* heart poster (style tham chiếu: poster sinh nhật nền ngà, chữ script + serif nghiêng) */
+#day{--nv:#f6f1e7;background:radial-gradient(ellipse 58% 40% at 50% 64%,#5b7595,transparent 72%),var(--bg);color:var(--nv);position:relative;overflow:hidden;text-align:center}
+.ptop{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;font-size:13px;letter-spacing:.14em;max-width:900px;margin:0 auto}
+.ptop span:first-child{text-align:left;font-style:italic}
+.ptop span:last-child{text-align:right;font-family:var(--jp);letter-spacing:.2em}
+.ptop b{font-weight:500;text-decoration:underline;text-underline-offset:4px;letter-spacing:.03em}
+@media(max-width:560px){.ptop{grid-template-columns:minmax(0,1fr);gap:4px}.ptop span{text-align:center!important}}
+.mark{width:clamp(96px,12vw,150px);aspect-ratio:1;margin:clamp(36px,6vw,64px) auto 0;background:currentColor;-webkit-mask:url(logo-mask.png) center/contain no-repeat;mask:url(logo-mask.png) center/contain no-repeat}
+.fin-mark{width:clamp(72px,8vw,104px);margin:0 auto 26px;color:#e7d6ad;position:relative}
+.hb{margin:clamp(22px,3vw,34px) auto 0;display:inline-block;line-height:1}
+/* Chữ tiêu đề là ảnh nét vẽ sẵn từ Edwardian Script ITC + Bodoni MT Condensed Italic (font không được phép nhúng lên web) */
+.hb{--hw:clamp(210px,34vw,420px)}
+.tw{display:block;background:currentColor;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+.th{width:var(--hw);aspect-ratio:754/384;-webkit-mask-image:url(title-happy.png);mask-image:url(title-happy.png)}
+.tc{width:calc(var(--hw)*1.6);max-width:calc(100vw - 32px);aspect-ratio:1263/160;margin:calc(var(--hw)*.035) auto 0;-webkit-mask-image:url(title-caps.png);mask-image:url(title-caps.png)}
+.hb .sc{display:flex;justify-content:center;align-items:flex-start;gap:2px;padding-left:calc(var(--hw)*.08)}
+.hb .sc svg{flex:none;width:calc(var(--hw)*.07);height:calc(var(--hw)*.07);margin-top:calc(var(--hw)*.2);fill:none;stroke:currentColor;stroke-width:1.3}
+.hb .sc svg path{fill:var(--sakura);stroke:none}
+.hb .cp{display:block;font:italic 600 clamp(34px,6.4vw,80px)/1 var(--serif);text-transform:uppercase;letter-spacing:-.01em}
+.fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#day>:not(.fw):not(.star){position:relative;z-index:1}
+.hb{cursor:pointer}
+.pdate{font:500 clamp(18px,2.2vw,26px)/1 var(--serif);letter-spacing:.08em;margin:22px 0 0;font-variant-numeric:lining-nums}
+.ptop span:first-child{letter-spacing:.06em}
+.vline{width:1px;height:58px;background:currentColor;opacity:.55;margin:34px auto 24px}
+.pq{font-size:14px;line-height:1.6;max-width:19em;margin:0 auto}
+.pq em{font-style:italic}
+.star{position:absolute;top:31%;width:clamp(44px,8vw,110px);fill:var(--nv)}
+.star.l{left:0;translate:-50% 0}.star.r{right:0;translate:50% 0}
+.heart{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));gap:clamp(3px,.7vw,8px);max-width:700px;aspect-ratio:11/9;margin:clamp(48px,8vw,96px) auto 0}
+.heart button{border:0;padding:0;background:var(--paper);cursor:zoom-in;overflow:hidden;box-shadow:0 3px 10px #272a4a26;opacity:0;transform:translateY(10px) scale(.94);transition:opacity .9s ease,transform .9s ease}
+.heart.in button{opacity:1;transform:none}
+.heart img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .6s ease}
+.heart button:hover img{transform:scale(1.06)}
+.pcred{margin:14px 0 0;font-size:13px;letter-spacing:.04em;opacity:.8}
+.pfoot{margin-top:clamp(48px,8vw,90px);display:grid;justify-items:center;gap:8px}
+.pfoot p{margin:0;padding:0 18px 4px;border-bottom:1px solid currentColor;font-weight:500;letter-spacing:.08em;font-size:15px}
+.pfoot p.jp{font-family:var(--jp);font-weight:400;letter-spacing:.12em;padding-inline:34px}
+@media(max-width:560px){.pfoot p.jp{letter-spacing:.03em;padding-inline:10px;font-size:14px}}
+.pfoot p.pvi{font:italic 400 17px/1.5 var(--serif);letter-spacing:0;padding-inline:14px;max-width:30em}
+.pfoot p.sg{padding:0 12px 6px}.pfoot p.sg i{display:block;width:150px;aspect-ratio:885/221;-webkit-mask-image:url(title-sign.png);mask-image:url(title-sign.png)}
+.prow{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:30px}
+#day .demo{margin-top:22px}
+
+/* messages */
+#messages{background:var(--mist)}
+
+.mhead{display:flex;flex-wrap:wrap;gap:24px;align-items:end;justify-content:space-between;margin-bottom:34px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.chip{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.07);cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{border-color:var(--gold);color:var(--goldt);box-shadow:inset 0 0 0 1px var(--gold)}
+/* Bức tường note: mỗi lời nhắn là một tờ giấy gấp nhỏ, nghiêng lệch nhẹ; chạm để mở thành lá thư */
+.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(22px,3.4vw,40px) clamp(16px,3vw,36px);padding:18px 0 26px}
+.nhint{text-align:center;margin:0 0 8px}
+.note{position:relative;width:clamp(132px,40vw,172px);aspect-ratio:1;padding:16px 14px 14px;border:0;border-radius:2px;display:grid;align-content:space-between;justify-items:start;text-align:left;cursor:pointer;color:#3b2a30;background:#f2c4cf url(bg/paper.jpg) center/cover;background-blend-mode:multiply;box-shadow:0 12px 18px -12px #0008,inset 0 -14px 20px -18px #0004;transform:translateY(var(--y)) rotate(var(--r));transition:transform .35s ease,box-shadow .35s ease}
+.note.reveal{opacity:0;transition:opacity .9s ease,transform .35s ease,box-shadow .35s ease}
+.note.reveal.in{opacity:1;transform:translateY(var(--y)) rotate(var(--r))}
+.note.c1{background-color:#fbf1e1}
+.note.c2{background-color:#e2e7f1}
+.note::before{content:"";position:absolute;top:-10px;left:50%;width:56px;height:20px;translate:-50% 0;rotate:-4deg;background:rgba(255,255,255,.55);box-shadow:0 1px 3px #0002}
+.note::after{content:"";position:absolute;right:0;bottom:0;width:24px;height:24px;background:linear-gradient(135deg,transparent 50%,rgba(0,0,0,.1) 50%,rgba(255,255,255,.35))}
+.note:hover,.note:focus-visible,.note.reveal.in:hover,.note.reveal.in:focus-visible{transform:translateY(-8px) rotate(0) scale(1.05);box-shadow:0 22px 30px -16px #0009;z-index:2}
+.seal{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#b9485f;color:#fff;font-size:15px;box-shadow:inset 0 -2px 0 #0002}
+.nw{display:grid;gap:2px}
+.nw b{font:500 17px/1.2 var(--serif)}
+.nw small{font-size:12px;color:#7a6168}
+.letter{background:#fbf7ef url(bg/paper.jpg) center/cover;background-blend-mode:multiply;border-radius:6px;padding:28px 26px 22px;box-shadow:0 14px 30px -18px #0006;transform-origin:50% 0;animation:unfold .7s cubic-bezier(.2,.8,.2,1)}
+.letter .sig{margin:0;text-align:right;font:italic 400 18px var(--serif);color:var(--goldt)}
+@keyframes unfold{from{opacity:0;transform:perspective(900px) rotateX(-70deg) scale(.92)}}
+
+.card{break-inside:avoid;margin:0 0 22px;padding:26px 24px 20px;border-radius:4px 18px 4px 18px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:var(--paper) url(bg/paper.jpg) center/cover;background-blend-mode:multiply;cursor:pointer;--ink:#2e2a2f;--mute:#6f6870;--line:#e4dccd;--goldt:#8f7340;--blush:#fbeff2;color:var(--ink);transition:transform .4s,box-shadow .4s;position:relative;width:100%;text-align:left;display:block}
+.card:hover{transform:translateY(-4px) rotate(-.3deg);box-shadow:0 18px 40px -22px #7a6a7266}
+.card.c1{background-color:#fbecf0}
+.card.c2{background-color:#eef0f6}
+.card::after{content:"";position:absolute;right:16px;top:14px;width:16px;height:16px;background:radial-gradient(circle,var(--sakura) 30%,transparent 32%) 0 0/8px 8px;opacity:.6}
+.card .tx{font:400 17px/1.75 var(--serif);margin:0 0 18px;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.card .tx.ja{font-family:var(--jp);font-size:15px}
+.who{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+.av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:500 16px var(--jp);background:var(--blush);color:var(--goldt);border:1px solid var(--line)}
+.who b{display:block;font-weight:500;font-size:14px}
+.who span{font-size:13px;color:var(--mute)}
+
+/* memories: dây kẹp polaroid */
+#memories{background:radial-gradient(ellipse 70% 55% at 50% 30%,rgba(233,184,199,.13),transparent 72%),var(--deep)}
+#memories .kicker{color:var(--sakura)}
+.mtabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 6px}
+.mscroll{overflow-x:auto;overflow-y:hidden;margin:0 calc(-1*max(5vw,16px));padding:0 max(5vw,16px);scrollbar-width:thin}
+.mrows{display:grid;gap:clamp(8px,2vw,24px)}
+/* dây thứ hai trở đi: kéo gần lại 20% khoảng cách giữa hai dây (chiều cao một dây + lề + khoảng hở) */
+.mrows>.mscroll+.mscroll{margin-top:calc(-.2 * (clamp(180px,21vw,260px) * .83 + 224px + clamp(8px,2vw,24px)))}
+.mline{--pw:clamp(180px,21vw,260px);position:relative;height:calc(var(--pw)*.75 + var(--pw)*.08 + 54px + 150px);margin-top:20px}
+.mline svg.rope{position:absolute;left:0;top:0;width:100%;height:120px;overflow:visible}
+.rope .r1{fill:none;stroke:#a8835a;stroke-width:3.2;stroke-linecap:round}
+.rope .r2{fill:none;stroke:#e2c597;stroke-width:1.4;stroke-dasharray:2.5 4;stroke-linecap:round;opacity:.8}
+.pol{position:absolute;width:var(--pw);translate:-50% 0;transform-origin:50% 0;rotate:var(--r);animation:sway 5.5s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes sway{0%,100%{rotate:calc(var(--r) - 1.4deg)}50%{rotate:calc(var(--r) + 1.4deg)}}
+.pol>button,.pol>.blank,.pol>a{display:block;width:100%;border:0;padding:calc(var(--pw)*.045) calc(var(--pw)*.045) 0;background:#fbf8f1 url(bg/paper.jpg) center/cover;background-blend-mode:multiply;box-shadow:0 22px 34px -18px #000c,0 2px 4px #0003;cursor:zoom-in;text-align:center;color:#3b3238;transition:transform .35s ease,box-shadow .35s ease}
+.pol>a{text-decoration:none;cursor:pointer}
+.pol .plink .pph{display:grid;place-content:center;justify-items:center;gap:8px;padding:12px;background:radial-gradient(circle at 50% 40%,#5b7595,#2C3C55 70%,#22304a);color:#f6f1e7}
+.pol .plink .pph::after{display:none}
+.pol .plink svg{width:44px;height:44px;padding:10px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);fill:#fff;background:rgba(233,184,199,.25)}
+.pol .plink b{font:500 clamp(15px,1.5vw,18px)/1.3 var(--serif);text-align:center;text-shadow:0 1px 6px #000a}
+.pol .plink small{text-shadow:0 1px 4px #000a}
+.pol .plink:hover svg{background:rgba(233,184,199,.55)}
+.pol .plink small{font-size:12px;letter-spacing:.08em;color:var(--sakura)}
+.pol>button:hover,.pol>button:focus-visible,.pol>a:hover,.pol>a:focus-visible{transform:translateY(6px) scale(1.04);box-shadow:0 30px 44px -18px #000d}
+.pol .pph{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#1d2331}
+.pol .pph img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;filter:saturate(.92) contrast(1.03)}
+.pol .pph::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,236,214,.16),transparent 45%,rgba(30,20,40,.14));pointer-events:none}
+.pol .cap{display:block;font:italic 400 clamp(15px,1.5vw,18px)/1 var(--serif);padding:calc(var(--pw)*.06) 6px calc(var(--pw)*.07);letter-spacing:.04em}
+.pol .blank{cursor:default}
+.pol .blank .pph{display:grid;place-items:center;background:#2a3448;color:#c9cfdc;font:italic 400 17px/1.4 var(--serif);padding:12px}
+/* kẹp giấy mảnh màu vàng đồng thay cho kẹp gỗ */
+.pin{position:absolute;left:50%;top:-24px;width:16px;height:46px;translate:-50% 0;z-index:2;filter:drop-shadow(1px 2px 1.5px rgba(0,0,0,.45));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 46'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23b49355'/%3E%3Cstop offset='.5' stop-color='%23f3dfb5'/%3E%3Cstop offset='1' stop-color='%239a7a3f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M5.2 14v21a2.8 2.8 0 0 0 5.6 0V8.5a4.8 4.8 0 0 0-9.6 0V37a6.8 6.8 0 0 0 13.6 0V14' fill='none' stroke='url(%23g)' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.mhint{text-align:center;margin:4px 0 0}
+
+/* timeline */
+#history{background:var(--bg)}
+.tl{position:relative;margin-top:50px;display:grid;gap:36px}
+.tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(transparent,var(--gold),transparent)}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;position:relative}
+.ev::before{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--gold);translate:-50% -50%}
+.ev:nth-child(even) .pic{order:2}
+.pic{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10;border:1px solid var(--line)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic small{position:absolute;left:10px;bottom:10px;background:#0006;color:#fff;font-size:12px;padding:2px 8px;border-radius:99px}
+.ev .yr{font:500 30px var(--serif);color:var(--goldt);margin:0}
+.ev h3{font:500 24px/1.2 var(--serif);margin:4px 0 8px}
+.ev .jpn{font:400 14px var(--jp);color:var(--mute);letter-spacing:.1em}
+.perf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,28px);margin:40px 0 30px}
+@media(max-width:760px){.perf{grid-template-columns:minmax(0,1fr)}}
+.vid{display:grid;gap:10px;color:inherit;text-decoration:none}
+.vthumb{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 40px -24px #0008}
+.vthumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.vid:hover .vthumb img{transform:scale(1.05)}
+.play{position:absolute;left:50%;top:50%;width:62px;height:62px;translate:-50% -50%;border-radius:50%;background:rgba(20,28,44,.55);border:1.5px solid rgba(255,255,255,.85)}
+.play::after{content:"";position:absolute;left:54%;top:50%;translate:-50% -50%;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff}
+.vid b{font:500 24px/1.2 var(--serif)}
+.vjp{font-family:var(--jp);font-size:.9em;color:var(--goldt);margin-right:.35em}
+.vid small{font-size:13px;color:var(--goldt);letter-spacing:.08em}
+.vid:focus-visible .vthumb{outline:2px solid var(--gold);outline-offset:3px}
+.ph{display:inline-block;font-size:13px;border:1px dashed var(--gold);color:var(--goldt);border-radius:6px;padding:3px 10px;margin-top:10px}
+@media(max-width:760px){
+  .tl::before{left:8px}.ev{grid-template-columns:minmax(0,1fr);gap:16px;padding-left:30px}
+  .ev::before{left:8px;top:14px}.ev:nth-child(even) .pic{order:0}
+}
+
+/* team (Tokyo Hanabi) */
+#team{background:var(--bg)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:34px 0 30px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{border-top:1px solid var(--gold);padding-top:12px}
+.stat b{display:block;font:500 clamp(34px,5vw,52px)/1 var(--serif);color:var(--goldt)}
+.stat span{font-size:14px;color:var(--mute)}
+.tcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.tcol{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.tcol h3{font:500 21px var(--serif);color:var(--goldt);margin-bottom:8px}
+.tcol p{margin:0 0 8px;font-size:15px;color:var(--mute)}
+.tcol ul{margin:0;padding-left:18px;font-size:15px;color:var(--mute)}
+.tsub{font:500 26px/1.2 var(--serif);margin:44px 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:7px 14px;border:1px solid var(--line);border-radius:99px;font-size:14px;background:rgba(255,255,255,.05)}
+.tag small{color:var(--mute);margin-left:6px;font-size:12px}
+.enbu{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x proximity}
+.en{flex:none;min-width:98px;padding:12px 12px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.05);scroll-snap-align:start}
+.en i{font-style:normal;font-size:12px;color:var(--goldt);letter-spacing:.06em}
+.en b{display:block;font:500 17px/1.3 var(--jp);margin-top:4px;white-space:nowrap}
+.en small{display:block;font:italic 400 14px var(--serif);color:var(--mute);margin-top:2px;white-space:nowrap}
+.en.now{border-color:var(--sakura);background:rgba(233,184,199,.12)}
+.aw{list-style:none;margin:0;padding:0}
+.aw li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.aw li>b{color:var(--goldt);font:500 19px/1.3 var(--serif)}
+.aw li span{font-size:15px}
+.aw li small{display:block;color:var(--mute);font-size:13px}
+.awall{margin-top:12px}
+.awall summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--goldt);font-size:15px}
+.tlinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;align-items:center}
+.tsrc{font-size:13px;color:var(--mute);margin:14px 0 0}
+.tsrc a{color:inherit}
+
+/* about */
+#about{background:var(--mist);border-block:1px solid var(--line)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin:46px 0}
+@media(max-width:760px){.trio{grid-template-columns:minmax(0,1fr)}}
+.trio div{text-align:center;padding:30px 20px;border-top:1px solid var(--gold)}
+.trio b{display:block;font:500 72px/1 var(--jp);color:var(--goldt);margin-bottom:14px}
+.trio b .vi-only{font:500 clamp(46px,5vw,60px)/1.2 var(--serif);display:block}
+.trio b.s{color:var(--silver)}.trio b.k{color:var(--sakura)}
+.trio h3{font:500 22px var(--serif);margin-bottom:6px}
+.trio p{margin:0;color:var(--mute);font-size:15px}
+.policy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.policy div{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.policy h3{font:500 19px var(--serif);margin-bottom:6px;color:var(--goldt)}
+.policy p{margin:0;font-size:15px;color:var(--mute)}
+
+/* finale */
+#forever{position:relative;overflow:hidden;background:linear-gradient(var(--bg),#3a4f6b 28%,#2C3C55 72%,#22304a);color:#f3eee5;text-align:center;min-height:100svh;display:grid;align-items:center}
+#forever .moon{position:relative;right:auto;top:auto;margin:0 auto 40px;width:clamp(160px,22vw,260px)}
+#forever .branch{top:auto;bottom:22%;right:auto;left:-6vw;transform:scaleX(-1) rotate(8deg);width:clamp(260px,40vw,560px);opacity:.5}
+.fin-jp{font:400 clamp(20px,2.6vw,30px)/1.9 var(--jp);margin:0 auto 16px;max-width:24em;color:#efe4cb;position:relative}
+.fin-vi{font:italic 400 clamp(18px,2vw,22px)/1.6 var(--serif);color:#d7d2dc;margin:0 auto 54px;max-width:34em;position:relative}
+.fin-t{font:500 clamp(54px,8vw,104px)/1 var(--jp);letter-spacing:.1em;color:#e7d6ad;margin:0;position:relative}
+.fin-s{font:italic 400 clamp(18px,2vw,22px) var(--serif);color:var(--sakura);margin:18px 0 0;position:relative}
+.credit{margin:6px 0 0;font-size:12px;opacity:.75}.credit a{color:inherit}
+footer{background:#22304a;color:#b9c4d4;font-size:13px;text-align:center;padding:26px 16px 34px}
+.sns{display:flex;justify-content:center;gap:14px;margin:6px 0 14px}
+.sns a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#f6f1e7;border:1px solid rgba(255,255,255,.28);transition:background .3s,color .3s,transform .3s}
+.sns a:hover,.sns a:focus-visible{background:#f6f1e7;color:#22304a;transform:translateY(-2px)}
+.sns svg{width:20px;height:20px;fill:currentColor}
+footer button{background:none;border:0;color:#d2b77f;text-decoration:underline;cursor:pointer;font-size:13px;min-height:44px}
+
+/* nút nhạc nền */
+.bgm{position:fixed;z-index:39;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px 0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(34,48,74,.82);backdrop-filter:blur(8px);color:#f6f1e7;cursor:pointer;box-shadow:0 10px 24px -12px #000a;font-size:13px}
+.bgm svg{width:18px;height:18px;fill:currentColor}
+.bgm .bgt{font-family:var(--jp);letter-spacing:.08em}
+.bgm .eq{display:none;align-items:flex-end;gap:2px;height:14px}
+.bgm .eq i{width:3px;height:100%;background:var(--sakura);border-radius:2px;animation:eq 1s ease-in-out infinite}
+.bgm .eq i:nth-child(2){animation-delay:-.3s}.bgm .eq i:nth-child(3){animation-delay:-.6s}
+.bgm[aria-pressed=true]{border-color:var(--sakura)}
+.bgm[aria-pressed=true] svg{display:none}.bgm[aria-pressed=true] .eq{display:flex}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@media(max-width:560px){.bgm .bgt{display:none}.bgm{padding:0 14px}}
+
+/* dialogs & forms */
+dialog{color-scheme:light;--bg:#F8F7F3;--ink:#2e2a2f;--mute:#6f6870;--line:#e4dccd;--goldt:#8f7340;--blush:#fbeff2;border:0;padding:0;border-radius:20px;background:var(--paper);color:var(--ink);width:min(640px,calc(100vw - 24px));max-height:calc(100svh - 24px);box-shadow:0 40px 120px #0006}
+dialog::backdrop{background:#1f1c25aa;backdrop-filter:blur(4px)}
+.dh{position:sticky;top:0;background:var(--paper);padding:22px 24px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:start;gap:12px;z-index:2}
+.dh h2{font:500 28px/1.1 var(--serif)}
+.dh p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:20px}
+.db{padding:20px 24px 26px}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:400}
+input[type=text],select,textarea{width:100%;min-height:48px;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+textarea{min-height:140px;resize:vertical;line-height:1.6}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px #b4935530}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 14px 12px;margin:0}
+legend{font-size:14px;padding:0 6px}
+.radios{display:flex;flex-wrap:wrap;gap:8px 18px}
+.radios label,.check{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}
+.check{align-items:start;font-size:14px;color:var(--mute)}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold);flex:none;margin-top:2px}
+.drop{border:1.5px dashed var(--sakura);border-radius:16px;padding:26px 16px;text-align:center;background:var(--blush);cursor:pointer;display:block}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop b{font:500 20px var(--serif);display:block;color:var(--goldt)}
+.drop span{font-size:13px;color:var(--mute)}
+.drop.over{border-color:var(--gold)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
+.thumbs img{aspect-ratio:1;object-fit:cover;border-radius:8px;width:100%}
+.err{color:#b2475f;font-size:14px;margin:0}
+.ok{background:var(--blush);border:1px solid var(--sakura);border-radius:14px;padding:16px 18px;font-size:15px}
+.ok b{font:500 20px var(--serif);display:block;color:var(--goldt)}
+.hp{position:absolute;left:-9999px}
+.cnt{font-size:12px;color:var(--mute);justify-self:end;margin-top:-10px}
+.lb img,.lb canvas{width:100%;max-height:72svh;object-fit:contain;border-radius:12px;display:block}
+.lb .meta{margin-top:14px}
+.lb .meta b{font:500 22px var(--serif);display:block}
+.lb .meta span{color:var(--mute);font-size:14px}
+.full-msg{font:400 19px/1.85 var(--serif);white-space:pre-wrap;margin:0 0 22px}
+.full-msg.ja{font-family:var(--jp);font-size:17px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.q{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.q img{width:72px;height:72px;object-fit:cover;border-radius:10px}
+.q.m{grid-template-columns:minmax(0,1fr)}
+.q p{margin:0 0 4px;font-size:14px}
+.q .row{gap:8px;margin-top:6px}
+.empty{color:var(--mute);font-size:15px;text-align:center;padding:24px}
+.exp img{width:100%;border-radius:12px;border:1px solid var(--line)}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hx,.reveal{opacity:1;transform:none}
+  .fx{display:none}html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav" aria-label="Main">
+  <a class="logo" href="#home">雪華永月</a>
+  <ul id="menu">
+    <li><a href="#home" data-i="nav_home">HOME</a></li>
+    <li><a href="#day" data-i="nav_day">HAPPY TOKYO HANABI DAY</a></li>
+    <li><a href="#messages" data-i="nav_msg">MESSAGES</a></li>
+    <li><a href="#team" data-i="nav_about">ABOUT</a></li>
+    <li><a href="#history" data-i="nav_hist">BÀI DIỄN</a></li>
+    <li class="nsns">
+      <a href="https://www.instagram.com/tokyo_hanabi" target="_blank" rel="noopener" aria-label="Instagram @tokyo_hanabi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2"/></svg></a>
+      <a href="https://x.com/tokyohanabi4351" target="_blank" rel="noopener" aria-label="X @tokyohanabi4351"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4-5.6 6.4H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+      <a href="https://youtube.com/@tokyohanabi4351new" target="_blank" rel="noopener" aria-label="YouTube @tokyohanabi4351new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.7 12 4.7 12 4.7s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8zM9.8 15.1V8.9l5.6 3.1z"/></svg></a>
+    </li>
+  </ul>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-l="ja" aria-pressed="false">JP</button>
+    <button type="button" data-l="vi" aria-pressed="true">VI</button>
+  </div>
+  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+</nav>
+
+<!-- 01 HERO -->
+<header id="home" class="seig">
+  <div class="moon" id="moon" aria-hidden="true"><div class="glow"></div><div class="disc"></div></div>
+  <svg class="branch" id="branch" viewBox="0 0 860 520" aria-hidden="true">
+    <defs>
+      <g id="bl"><g fill="#efc4d1">
+        <ellipse cx="0" cy="-9" rx="6" ry="9"/><ellipse cx="0" cy="-9" rx="6" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-9" rx="6" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-9" rx="6" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-9" rx="6" ry="9" transform="rotate(288)"/></g>
+        <circle r="3.2" fill="#b49355"/></g>
+      <g id="bud"><ellipse rx="4" ry="6" fill="#e9b8c7"/></g>
+    </defs>
+    <g fill="none" stroke="#1a161c" stroke-linecap="round">
+      <path d="M880 30 C760 60 650 70 560 120 S400 200 300 210" stroke-width="13"/>
+      <path d="M560 120 C540 170 500 210 470 260" stroke-width="7"/>
+      <path d="M300 210 C240 214 190 236 150 270" stroke-width="5"/>
+      <path d="M690 72 C680 120 700 170 690 220" stroke-width="6"/>
+      <path d="M420 180 C390 140 380 110 350 90" stroke-width="4"/>
+      <path d="M470 260 C460 300 430 330 410 360" stroke-width="3"/>
+    </g>
+    <g>
+      <use href="#bl" x="300" y="206"/><use href="#bl" x="330" y="196" transform="rotate(20 330 196)"/><use href="#bl" x="152" y="268"/>
+      <use href="#bl" x="190" y="246" transform="scale(.8) translate(48 62)"/><use href="#bl" x="470" y="262"/><use href="#bl" x="490" y="234"/>
+      <use href="#bl" x="410" y="360"/><use href="#bl" x="352" y="92"/><use href="#bl" x="380" y="118"/><use href="#bl" x="690" y="222"/>
+      <use href="#bl" x="702" y="176"/><use href="#bl" x="560" y="124"/><use href="#bl" x="600" y="100"/><use href="#bl" x="640" y="84"/>
+      <use href="#bl" x="436" y="318"/><use href="#bl" x="232" y="226"/>
+      <use href="#bud" x="270" y="226"/><use href="#bud" x="520" y="200"/><use href="#bud" x="676" y="140"/><use href="#bud" x="398" y="150"/><use href="#bud" x="170" y="290"/>
+    </g>
+  </svg>
+  <svg class="hills" id="hills" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 150 C200 90 340 120 520 80 S880 110 1040 70 1300 100 1440 80 V300 H0Z" fill="#6a819f" opacity=".5"/>
+    <path d="M0 200 C180 150 360 190 560 150 S900 200 1120 150 1340 170 1440 160 V300 H0Z" fill="#3a4f6c"/>
+    <path d="M0 250 C240 220 420 260 700 230 S1160 260 1440 230 V300 H0Z" fill="#48607E"/>
+    <rect y="180" width="1440" height="60" fill="url(#mist)"/>
+    <defs><linearGradient id="mist" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#f4eef0" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+  </svg>
+  <div class="fx" id="fx1" aria-hidden="true"></div>
+  <div class="hero-tx">
+    <p class="eyebrow hx">TOKYO HANABI 22ND ANNIVERSARY PROJECT</p>
+    <h1 class="title hx" lang="ja" aria-label="雪華永月"><span>雪</span><span>華</span><span>永</span><span>月</span></h1>
+    <p class="romaji hx vi-only">TUYẾT HOA VĨNH NGUYỆT</p>
+    <p class="tag-jp hx ja-only" lang="ja">雪は記憶に、華は時に、月は永遠に。</p>
+    <p class="tag-vi hx vi-only">Tuyết hóa thành ký ức, hoa lưu dấu thời gian, trăng sáng đến vĩnh hằng.</p>
+    <p class="motto hx">A Thousand Memories. One Hanabi.</p>
+    <p class="by hx" data-i="by">Dự án bởi The Yosakoi Nation</p>
+  </div>
+  <a class="down hx" href="#day"><span data-i="scroll">CUỘN XUỐNG</span><i></i></a>
+</header>
+
+<!-- 02 HEART -->
+<section id="day" class="band seig">
+  <canvas class="fw" id="fw" aria-hidden="true"></canvas>
+  <svg class="star l" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0Q53 47 100 50Q53 53 50 100Q47 53 0 50Q47 47 50 0Z"/></svg>
+  <svg class="star r" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0Q53 47 100 50Q53 53 50 100Q47 53 0 50Q47 47 50 0Z"/></svg>
+  <div class="ptop"><span></span><b>Tokyo Hanabi Day</b><span lang="ja">雪華永月</span></div>
+  <div class="mark" role="img" aria-label="東京花火 Tokyo Hanabi"></div>
+  <h2 class="hb"><span class="sr">Happy Tokyo Hanabi Day!</span><span class="sc" aria-hidden="true"><i class="tw th"></i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M12 17.2C8.2 14.4 6.6 12.6 6.6 10.4a2.7 2.7 0 0 1 5.4-.9 2.7 2.7 0 0 1 5.4.9c0 2.2-1.6 4-5.4 6.8Z"/></svg></span><span class="tw tc" aria-hidden="true"></span></h2>
+  <p class="pdate"><time datetime="2005-02-20">20050220</time> – <time datetime="2027-02-20">20270220</time></p>
+  <div class="vline"></div>
+  <p class="pq">“Every photograph holds a memory. Every memory is a part of <em>Hanabi</em>.”</p>
+  <div class="heart" id="heart" role="list" aria-label="A heart made of memories"></div>
+  <p class="pcred">© cerberusrei.yosakoi</p>
+  <p class="demo" id="heartNote"><b>Demo</b> <span data-i="demo_heart">Ảnh đang là minh họa tạo tự động, sẽ được thay bằng ảnh thật của Tokyo Hanabi.</span></p>
+  <div class="pfoot">
+    <p>A HEART MADE OF MEMORIES</p>
+    <p class="jp ja-only" lang="ja">雪は記憶に、華は時に、月は永遠に。</p>
+    <p class="vi-only pvi">Tuyết hóa thành ký ức, hoa lưu dấu thời gian, trăng sáng đến vĩnh hằng.</p>
+    <p class="sg"><span class="sr">Tokyo Hanabi</span><i class="tw" aria-hidden="true"></i></p>
+  </div>
+  <div class="prow"><button class="btn ghost small" type="button" id="exp" data-i="export">Xuất ảnh HD</button></div>
+</section>
+
+<!-- 03 MESSAGES -->
+<section id="messages" class="band seig">
+  <div class="wrap">
+    <div class="mhead reveal">
+      <div>
+        <p class="kicker ja-only" lang="ja">言の葉の庭</p>
+        <h2 class="h2" data-i="garden">Khu Vườn Ngôn Từ</h2>
+        <p class="lead">“Some feelings deserve to stay forever.”</p>
+        <p class="sub ja-only" lang="ja">現役メンバー · OB・OG · 関係者 · HANABI SUPPORTERS</p><p class="sub vi-only">Thành viên hiện tại · OB / OG · Người đồng hành · Hanabi Supporters</p>
+      </div>
+      <button class="btn" type="button" id="openMsg"><span data-i="leave">LEAVE YOUR MESSAGE</span> ♡</button>
+    </div>
+    <div class="chips" role="group" aria-label="Filter">
+      <button class="chip" type="button" data-f="all" aria-pressed="true" data-i="f_all">All Messages</button>
+      <button class="chip" type="button" data-f="cur" aria-pressed="false" data-i="f_cur">Current Members</button>
+      <button class="chip" type="button" data-f="ob" aria-pressed="false" data-i="f_ob">OB / OG</button>
+      <button class="chip" type="button" data-f="fr" aria-pressed="false" data-i="f_fr">Friends &amp; Supporters</button>
+    </div>
+    <p class="sub nhint" data-i="note_hint">Chạm vào một lá thư để mở</p>
+    <div class="cards" id="cards"></div>
+    <p class="demo"><b>Demo</b> <span data-i="demo_msg">Các lời nhắn trên là lời nhắn mẫu để xem giao diện, người gửi là tên giả định.</span></p>
+  </div>
+</section>
+
+<!-- MEMORIES: dây kẹp polaroid theo từng năm Yosakoi Summer Festival -->
+<section id="memories" class="band seig">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker" lang="ja">いつまでも忘れない思い出</p>
+      <h2 class="h2" data-i="mem_h">Những Kỷ Niệm Không Quên</h2>
+      <p class="lead">“Our summers never really end.”</p>
+    </div>
+    <div class="mtabs" role="group" aria-label="Yosakoi Summer Festival">
+      <button class="chip" type="button" data-y="2024" aria-pressed="true">Yosakoi Summer Festival 2024</button>
+      <button class="chip" type="button" data-y="2025" aria-pressed="false">Yosakoi Summer Festival 2025</button>
+      <button class="chip" type="button" data-y="2026" aria-pressed="false">Yosakoi Summer Festival 2026</button>
+    </div>
+    <div class="mrows" id="mline"></div>
+    <p class="sub mhint" data-i="mem_hint">Chạm vào một tấm ảnh để xem lớn</p>
+  </div>
+</section>
+
+<!-- TEAM: thông tin Tokyo Hanabi, tóm tắt từ tokyohanabi-official.com (東京花火とは, 演舞紹介) -->
+<section id="team" class="band seig">
+  <div class="wrap" id="teamBox"></div>
+</section>
+
+<!-- HISTORY: những bài diễn tiêu biểu, ngay trước phần Về dự án -->
+<section id="history" class="band seig">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker ja-only" lang="ja">代表演舞</p>
+      <h2 class="h2" data-i="perf_h">Những bài diễn tiêu biểu</h2>
+      <p class="lead">“Every generation leaves a light behind.”</p>
+    </div>
+    <div class="perf" id="perf">
+      <a class="vid reveal" href="https://www.youtube.com/watch?v=RwByT1_VnTo" target="_blank" rel="noopener"><span class="vthumb"><img src="perf/amatsukasa.jpg" alt="天つかさ Amatsukasa" loading="lazy"><i class="play" aria-hidden="true"></i></span><b><span class="vjp" lang="ja">天つかさ</span> Amatsukasa</b><small>2024 · YouTube ↗</small></a>
+      <a class="vid reveal" href="https://www.youtube.com/watch?v=ES0v7m4DRUQ&amp;t=38s" target="_blank" rel="noopener"><span class="vthumb"><img src="perf/ironowa.jpg" alt="彩の輪 Ironowa" loading="lazy"><i class="play" aria-hidden="true"></i></span><b><span class="vjp" lang="ja">彩の輪</span> Ironowa</b><small>2025 · YouTube ↗</small></a>
+      <a class="vid reveal" href="https://www.youtube.com/watch?v=VzI7s_Tl8LE" target="_blank" rel="noopener"><span class="vthumb"><img src="perf/tokiakari.jpg" alt="ときあかり Tokiakari" loading="lazy"><i class="play" aria-hidden="true"></i></span><b><span class="vjp" lang="ja">ときあかり</span> Tokiakari</b><small>2026 · YouTube ↗</small></a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="band seig">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker ja-only" lang="ja">雪華永月について</p>
+      <h2 class="h2" data-i="about_h">Về dự án</h2>
+      <p class="lead" data-i="about_lead">Một món quà tinh thần dành cho Tokyo Hanabi, dệt nên từ ký ức, hình ảnh và tình cảm của những người từng gắn bó.</p>
+    </div>
+    <div class="trio">
+      <div class="reveal"><b class="s"><span class="ja-only" lang="ja">雪</span><span class="vi-only">Tuyết</span></b><h3 data-i="t1h">Ký ức</h3><p data-i="t1p">Sự tinh khôi, những ký ức trong trẻo và những khoảnh khắc đã qua.</p></div>
+      <div class="reveal"><b class="k"><span class="ja-only" lang="ja">華</span><span class="vi-only">Hoa</span></b><h3 data-i="t2h">Thời gian</h3><p data-i="t2p">Vẻ đẹp, tuổi trẻ và sự rực rỡ của từng thành viên, từng thế hệ.</p></div>
+      <div class="reveal"><b><span class="ja-only" lang="ja">月</span><span class="vi-only">Nguyệt</span></b><h3 data-i="t3h">Vĩnh hằng</h3><p data-i="t3p">Những điều vẫn còn ở lại, dù thời gian có trôi qua.</p></div>
+    </div>
+    <div class="policy">
+      <div><h3 data-i="p3h">Quyền riêng tư</h3><p data-i="p3p">Bạn hoàn toàn chủ động lựa chọn cách hiển thị danh tính: tên thật, nickname hoặc ẩn danh. Chúng tôi tôn trọng quyền riêng tư của mỗi người và không yêu cầu email hay thu thập các thông tin cá nhân khác.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 FOREVER -->
+<section id="forever" class="band seig">
+  <div class="fx" id="fx2" aria-hidden="true"></div>
+  <svg class="branch" viewBox="0 0 860 520" aria-hidden="true"><use href="#branchArt"/></svg>
+  <div class="wrap reveal">
+    <div class="moon" aria-hidden="true"><div class="glow"></div><div class="disc"></div></div>
+    <p class="kicker" style="color:#d2b77f"><span class="ja-only" lang="ja">月は永遠に · </span>FOREVER HANABI</p>
+    <p class="fin-jp ja-only" lang="ja">どんなに時が流れても、<br>私たちの心に花火は咲き続ける。</p>
+    <p class="fin-vi vi-only">“Dẫu thời gian có trôi đi bao lâu, Hanabi vẫn sẽ tiếp tục nở hoa trong trái tim chúng ta.”</p>
+    <div class="mark fin-mark" role="img" aria-label="東京花火 Tokyo Hanabi"></div>
+    <p class="fin-t" lang="ja">雪華永月</p>
+    <p class="fin-s">With love, to every generation of Tokyo Hanabi.</p>
+  </div>
+</section>
+<footer>
+  <p class="fby"><a href="/" style="color:inherit" data-i="by_f">Dự án bởi The Yosakoi Nation — không phải trang chính thức của Tokyo Hanabi.</a></p>
+  雪華永月 · Tokyo Hanabi 22nd Anniversary Project · <span data-i="foot">Bản demo frontend: dữ liệu chưa được lưu lên máy chủ.</span><br>
+  <button type="button" id="openAdmin" data-i="admin">Bảng kiểm duyệt (demo)</button>
+  <div class="sns" role="navigation" aria-label="Tokyo Hanabi SNS">
+    <a href="https://www.instagram.com/tokyo_hanabi" target="_blank" rel="noopener" aria-label="Instagram @tokyo_hanabi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2"/></svg></a>
+    <a href="https://x.com/tokyohanabi4351" target="_blank" rel="noopener" aria-label="X @tokyohanabi4351"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4-5.6 6.4H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+    <a href="https://youtube.com/@tokyohanabi4351new" target="_blank" rel="noopener" aria-label="YouTube @tokyohanabi4351new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.7 12 4.7 12 4.7s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8zM9.8 15.1V8.9l5.6 3.1z"/></svg></a>
+    <a href="https://www.tokyohanabi-official.com/" target="_blank" rel="noopener" aria-label="Official website tokyohanabi-official.com"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3C9.4 5.6 8.2 8.6 8.2 12s1.2 6.4 3.8 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+  </div>
+  <p class="credit">Music: <span lang="ja">ときあかり</span> Tokiakari — Tokyo Hanabi · Photos © cerberusrei.yosakoi</p>
+  <p class="credit">Seigaiha pattern: <a href="https://www.vecteezy.com">Vecteezy.com</a> · Paper texture: averagesky</p>
+</footer>
+
+<!-- Nhạc nền: không tải sẵn (preload=none), chỉ phát khi người xem bấm -->
+<audio id="bgm" src="audio/tokiakari.mp3?v=2" preload="none" loop></audio>
+<button class="bgm" id="bgmBtn" type="button" aria-pressed="false" aria-label="Music: ときあかり Tokiakari">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a2.5 2.5 0 1 1-2-2.45V5.5l11-2v11.5a2.5 2.5 0 1 1-2-2.45V7.1l-7 1.27z"/></svg>
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="bgt"><span class="ja-only" lang="ja">ときあかり</span><span class="vi-only">Tokiakari</span></span>
+</button>
+
+<!-- Message dialog -->
+<dialog id="dMsg" aria-labelledby="dMsgT">
+  <div class="dh"><div><h2 id="dMsgT" data-i="msg_h">Để lại lời nhắn</h2><p data-i="msg_p">Lời nhắn được duyệt trước khi xuất hiện trong Khu Vườn Ngôn Từ.</p></div><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div class="db">
+    <form id="fMsg" novalidate>
+      <div class="two">
+        <label><span data-i="l_name">Tên của bạn</span><input type="text" id="mName" maxlength="60" autocomplete="nickname"></label>
+        <label><span data-i="l_role">Bạn là</span><select id="mRole">
+          <option value="cur" data-i="r_cur">Thành viên hiện tại</option>
+          <option value="ob" data-i="r_ob">OB・OG</option>
+          <option value="rel" data-i="r_rel">Người đồng hành</option>
+          <option value="sup" data-i="r_sup">Hanabi Supporter</option>
+        </select></label>
+      </div>
+      <div class="two">
+        <label><span data-i="l_gen">Thế hệ / vai trò</span><input type="text" id="mGen" maxlength="40"></label>
+        <label><span data-i="l_country">Quốc gia</span><input type="text" id="mCountry" maxlength="40" autocomplete="country-name"></label>
+      </div>
+      <label><span data-i="l_msg">Lời nhắn</span><textarea id="mText" maxlength="1000"></textarea></label>
+      <span class="cnt" id="mCnt">0 / 1000</span>
+      <div class="two">
+        <label hidden><span data-i="l_lang">Ngôn ngữ</span><select id="mLang"><option value="vi">Tiếng Việt</option><option value="ja">日本語</option></select></label>
+        <label><span data-i="l_disp">Hiển thị tên</span><select id="mDisp"><option value="real" data-i="o_real">Tên thật</option><option value="nick" data-i="o_nick">Nickname</option><option value="anon" data-i="o_anon">Ẩn danh</option></select></label>
+      </div>
+      <input class="hp" type="text" id="mWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="check"><input type="checkbox" id="mOk"><span data-i="consent_msg">Tôi đồng ý để lời nhắn được công khai trên trang này sau khi được duyệt.</span></label>
+      <p class="err" id="mErr" role="alert"></p>
+      <button class="btn" type="submit" data-i="send">GỬI ĐI</button>
+    </form>
+    <div class="ok" id="mDone" hidden></div>
+  </div>
+</dialog>
+
+<!-- Viewer dialog (photo / message) -->
+<dialog id="dView" aria-label="Memory">
+  <div class="dh"><div><h2 id="vT"></h2><p id="vS"></p></div><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div class="db lb" id="vB"></div>
+</dialog>
+
+<!-- Admin dialog -->
+<dialog id="dAdm" aria-labelledby="dAdmT">
+  <div class="dh"><div><h2 id="dAdmT">Moderation · Demo</h2><p data-i="adm_p">Chỉ là mô phỏng trong trình duyệt. Bản thật cần đăng nhập quản trị và kiểm tra quyền phía máy chủ.</p></div><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div class="db">
+    <p class="sub">Messages · <span id="nM">0</span></p>
+    <div id="admList"></div>
+  </div>
+</dialog>
+
+<!-- Export dialog -->
+<dialog id="dExp" aria-label="Export">
+  <div class="dh"><div><h2 data-i="export">Xuất ảnh HD</h2><p data-i="exp_p">Ảnh 3000 × 3000 px. Nhấn giữ hoặc chuột phải để lưu nếu nút tải không hoạt động.</p></div><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div class="db exp"><div id="expImg"></div><div class="row" style="margin-top:14px"><button class="btn" type="button" id="expSave" data-i="save">TẢI XUỐNG</button></div></div>
+</dialog>
+
+<script>
+{
+/* ================= i18n ================= */
+const T={
+ vi:{mem_drive:"Xem thêm kỷ niệm",mem_h:"Những Kỷ Niệm Không Quên",mem_hint:"Chạm vào một tấm ảnh để xem lớn",mem_more:"Còn nhiều kỷ niệm nữa…",mem_soon:"Ảnh sắp được thêm vào",by:"Dự án bởi The Yosakoi Nation",by_f:"Dự án bởi The Yosakoi Nation — không phải trang chính thức của Tokyo Hanabi.",garden:"Khu Vườn Ngôn Từ",note_hint:"Chạm vào một lá thư để mở",open_note:"Mở thư của",perf_h:"Những bài diễn tiêu biểu",nav_home:"TRANG CHỦ",nav_day:"HAPPY TOKYO HANABI DAY",nav_msg:"LỜI NHẮN",nav_hist:"BÀI DIỄN",nav_about:"GIỚI THIỆU",scroll:"CUỘN XUỐNG",contrib:"GÓP ẢNH CỦA BẠN",demo_heart:"Ảnh đang là minh họa tạo tự động, sẽ được thay bằng ảnh thật của Tokyo Hanabi.",mz_hint:"Chạm vào một ô để mở ảnh · phóng to để khám phá",export:"Xuất ảnh HD",leave:"ĐỂ LẠI LỜI NHẮN",f_all:"Tất cả",f_cur:"Thành viên hiện tại",f_ob:"OB / OG",f_fr:"Bạn bè & Người ủng hộ",demo_msg:"Các lời nhắn trên là lời nhắn mẫu để xem giao diện, người gửi là tên giả định.",demo_hist:"Mốc thời gian, tên thế hệ và ảnh chờ Ban tổ chức bổ sung. Ảnh hiện tại chỉ là minh họa.",about_h:"Về dự án",about_lead:"Một món quà tinh thần dành cho Tokyo Hanabi, dệt nên từ ký ức, hình ảnh và tình cảm của những người từng gắn bó.",t1h:"Ký ức",t1p:"Sự tinh khôi, những ký ức trong trẻo và những khoảnh khắc đã qua.",t2h:"Thời gian",t2p:"Vẻ đẹp, tuổi trẻ và sự rực rỡ của từng thành viên, từng thế hệ.",t3h:"Vĩnh hằng",t3p:"Những điều vẫn còn ở lại, dù thời gian có trôi qua.",p1h:"Kiểm duyệt trước khi công khai",p1p:"Mọi ảnh và lời nhắn được Ban tổ chức xem trước. Nội dung chưa duyệt không bao giờ hiển thị.",p2h:"Quyền sử dụng hình ảnh",p2p:"Người gửi xác nhận mình có quyền chia sẻ ảnh và đồng ý để ảnh xuất hiện trong trái tim ký ức. Có thể yêu cầu gỡ bất cứ lúc nào.",p3h:"Quyền riêng tư",p3p:"Bạn hoàn toàn chủ động lựa chọn cách hiển thị danh tính: tên thật, nickname hoặc ẩn danh. Chúng tôi tôn trọng quyền riêng tư của mỗi người và không yêu cầu email hay thu thập các thông tin cá nhân khác.",foot:"Bản demo frontend: dữ liệu chưa được lưu lên máy chủ.",admin:"Bảng kiểm duyệt (demo)",up_h:"Gửi ảnh kỷ niệm",up_p:"Ảnh sẽ vào hàng chờ duyệt trước khi ghép vào trái tim.",up_drop:"Chọn hoặc kéo ảnh vào đây",up_rule:"JPG, PNG, WEBP · tối đa 10 MB mỗi ảnh · tối đa 10 ảnh",l_name:"Tên của bạn",l_gen:"Thế hệ / vai trò",l_cap:"Lời chú thích ngắn",l_disp:"Hiển thị tên",o_real:"Tên thật",o_nick:"Nickname",o_anon:"Ẩn danh",consent_up:"Tôi có quyền chia sẻ những ảnh này và đồng ý để Tokyo Hanabi sử dụng chúng trong dự án 雪華永月, kể cả trong ảnh trái tim được xuất ra.",send:"GỬI ĐI",msg_h:"Để lại lời nhắn",msg_p:"Lời nhắn được duyệt trước khi xuất hiện trong Khu Vườn Ngôn Từ.",l_role:"Bạn là",l_country:"Quốc gia",l_msg:"Lời nhắn",l_lang:"Ngôn ngữ",consent_msg:"Tôi đồng ý để lời nhắn được công khai trên trang này sau khi được duyệt.",adm_p:"Chỉ là mô phỏng trong trình duyệt. Bản thật cần đăng nhập quản trị và kiểm tra quyền phía máy chủ.",exp_p:"Ảnh 2400 × 3000 px. Nhấn giữ hoặc chuột phải để lưu nếu nút tải không hoạt động.",save:"TẢI XUỐNG",
+  e_files:"Hãy chọn ít nhất một ảnh.",e_type:"Chỉ nhận JPG, PNG hoặc WEBP.",e_size:"Mỗi ảnh tối đa 10 MB.",e_many:"Tối đa 10 ảnh mỗi lần gửi.",e_consent:"Bạn cần đồng ý về quyền sử dụng.",e_name:"Hãy nhập tên (hoặc chọn ẩn danh).",e_text:"Lời nhắn cần từ 5 đến 1000 ký tự.",e_spam:"Gửi quá nhanh, vui lòng thử lại sau giây lát.",e_cap:"Bạn đã gửi nhiều lần trong phiên này.",
+  ok_up:"Cảm ơn bạn! Ảnh đã vào hàng chờ duyệt.",ok_msg:"Cảm ơn bạn! Lời nhắn đã vào hàng chờ duyệt.",ok_demo:"Đây là bản demo: ảnh/lời nhắn chỉ nằm trong trình duyệt này và sẽ mất khi tải lại trang. Mở “Bảng kiểm duyệt (demo)” ở cuối trang để thử bước duyệt.",anon:"Ẩn danh",sample:"Ảnh minh họa mẫu",sample_by:"Ảnh tạo tự động để xem bố cục, không phải ảnh thật.",approve:"Duyệt",reject:"Từ chối",none:"Không có mục nào chờ duyệt.",again:"Gửi thêm",r_cur:"Thành viên hiện tại",r_ob:"OB・OG",r_rel:"Người đồng hành",r_sup:"Hanabi Supporter",ph:"Chờ BTC bổ sung",illus:"minh họa",dl_fail:"Không tải được trực tiếp, hãy nhấn giữ hoặc chuột phải vào ảnh để lưu."},
+ ja:{mem_drive:"もっと思い出を見る",mem_h:"Unforgettable Memories",mem_hint:"写真をタップして拡大",mem_more:"思い出はまだまだ…",mem_soon:"写真は近日追加予定",by:"企画・制作：The Yosakoi Nation",by_f:"企画・制作：The Yosakoi Nation（東京花火の公式サイトではありません）",garden:"The Garden of Words",note_hint:"手紙をタップして開く",open_note:"手紙を開く",perf_h:"Signature Performances",nav_home:"ホーム",nav_day:"HAPPY TOKYO HANABI DAY",nav_msg:"メッセージ",nav_hist:"演舞",nav_about:"このプロジェクト",scroll:"スクロール",contrib:"写真を贈る",demo_heart:"現在はイメージ画像です。東京花火の実際の写真に差し替えます。",mz_hint:"タイルをタップで開く · ズームして探す",export:"高画質で書き出す",leave:"メッセージを贈る",f_all:"すべて",f_cur:"現役メンバー",f_ob:"OB・OG",f_fr:"関係者・サポーター",demo_msg:"表示中のメッセージはレイアウト確認用のサンプルです。",demo_hist:"年・世代名・写真は運営より追加予定です。現在の画像はイメージです。",about_h:"このプロジェクトについて",about_lead:"東京花火を愛するすべての人の記憶と写真と想いから生まれた、心の贈り物。",t1h:"雪 · 記憶",t1p:"清らかさ、澄んだ記憶、過ぎ去った瞬間。",t2h:"華 · 時",t2p:"美しさ、青春、すべてのメンバーと世代の輝き。",t3h:"月 · 永遠",t3p:"時が流れても、変わらずに残るもの。",p1h:"公開前の確認",p1p:"すべての写真とメッセージは運営が確認します。未承認の内容は表示されません。",p2h:"写真の使用について",p2p:"投稿者は共有の権利を持ち、記憶のハートでの使用に同意します。いつでも削除を依頼できます。",p3h:"プライバシーについて",p3p:"お名前の表示方法は、本名・ニックネーム・匿名から自由にお選びいただけます。皆さまのプライバシーを尊重し、メールアドレスをはじめとする個人情報の収集は行いません。",foot:"フロントエンドのデモ版：データはサーバーに保存されません。",admin:"承認パネル（デモ）",up_h:"思い出の写真を贈る",up_p:"写真は確認後にハートへ加わります。",up_drop:"写真を選ぶ・ドロップ",up_rule:"JPG・PNG・WEBP · 1枚10MBまで · 最大10枚",l_name:"お名前",l_gen:"期 / 役割",l_cap:"ひとこと",l_disp:"名前の表示",o_real:"本名",o_nick:"ニックネーム",o_anon:"匿名",consent_up:"この写真を共有する権利があり、雪華永月プロジェクト（書き出し画像を含む）での使用に同意します。",send:"送信",msg_h:"メッセージを贈る",msg_p:"メッセージは確認後、言の葉の庭に加わります。",l_role:"あなたは",l_country:"国",l_msg:"メッセージ",l_lang:"言語",consent_msg:"確認後、このページで公開されることに同意します。",adm_p:"ブラウザ内のシミュレーションです。本番では管理者ログインとサーバー側の権限確認が必要です。",exp_p:"2400 × 3000 px。ボタンが使えない場合は長押し・右クリックで保存してください。",save:"ダウンロード",
+  e_files:"写真を1枚以上選んでください。",e_type:"JPG・PNG・WEBPのみ対応です。",e_size:"1枚10MBまでです。",e_many:"一度に10枚までです。",e_consent:"使用への同意が必要です。",e_name:"お名前を入力してください（匿名も選べます）。",e_text:"メッセージは5〜1000文字でお願いします。",e_spam:"送信が早すぎます。少し待ってからお試しください。",e_cap:"このセッションでの送信回数が上限に達しました。",
+  ok_up:"ありがとうございます！写真は承認待ちです。",ok_msg:"ありがとうございます！メッセージは承認待ちです。",ok_demo:"デモ版のため、送信内容はこのブラウザ内にのみ保持され、再読み込みで消えます。ページ下の「承認パネル（デモ）」で承認を試せます。",anon:"匿名",sample:"サンプルイメージ",sample_by:"レイアウト確認用の自動生成画像です。",approve:"承認",reject:"却下",none:"承認待ちはありません。",again:"続けて送る",r_cur:"現役メンバー",r_ob:"OB・OG",r_rel:"関係者",r_sup:"HANABI SUPPORTER",ph:"運営より追加予定",illus:"イメージ",dl_fail:"直接ダウンロードできません。画像を長押し・右クリックで保存してください。"}
+};
+let lang="vi";
+const t=k=>T[lang][k]??T.vi[k]??k;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ============ DATA LAYER (DEMO) ============
+   Mọi thao tác dữ liệu đi qua `api`. Bản demo giữ trong bộ nhớ trình duyệt.
+   Khi có backend: thay thân hàm bằng fetch tới API server (xem BACKEND.md). */
+const store={approvedPhotos:[],pendingPhotos:[],pendingMsgs:[],messages:[]};
+const api={
+  async submitMessage(m){store.pendingMsgs.push(m);return {status:"pending"}},
+  async moderate(kind,id,ok){
+    const q=kind==="p"?store.pendingPhotos:store.pendingMsgs, i=q.findIndex(x=>x.id===id);
+    if(i<0)return; const [it]=q.splice(i,1);
+    if(!ok)return;
+    if(kind==="p")store.approvedPhotos.push(...it.photos.map(p=>({...p,name:it.name,gen:it.gen,caption:it.caption,disp:it.disp})));
+    else store.messages.unshift(it);
+  }
+};
+
+/* ============ Illustration generator (sample tiles) ============ */
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let q=Math.imul(s^s>>>15,1|s);q=q+Math.imul(q^q>>>7,61|q)^q;return((q^q>>>14)>>>0)/4294967296};
+const PAL=[["#5a4d5e","#a88f9e","#f3d3dd","#fbf6ee"],["#f6ede8","#e9b8c7","#c5c8d5","#b49355"],["#6d6274","#b6aabb","#e9b8c7","#f8f0e2"],["#f4e4e8","#dda7b8","#b49355","#8a7480"],["#4e4559","#8c7f97","#e3c890","#f1c6d3"],["#eceef3","#d3c6d0","#e9b8c7","#8f7340"]];
+function paint(c,S,seed){
+  const r=rng(seed*7919+13),p=PAL[seed%PAL.length],k=Math.floor(seed/PAL.length)%6;
+  const g=c.createLinearGradient(0,0,0,S);g.addColorStop(0,p[0]);g.addColorStop(1,p[1]);c.fillStyle=g;c.fillRect(0,0,S,S);
+  const dot=(x,y,rad,col,a=1)=>{c.globalAlpha=a;c.fillStyle=col;c.beginPath();c.arc(x,y,rad,0,7);c.fill();c.globalAlpha=1};
+  const flower=(x,y,rad,col)=>{c.fillStyle=col;for(let i=0;i<5;i++){c.beginPath();c.ellipse(x+Math.cos(i*1.2566)*rad*.55,y+Math.sin(i*1.2566)*rad*.55,rad*.5,rad*.34,i*1.2566,0,7);c.fill()}dot(x,y,rad*.22,"#b49355")};
+  if(k===0){dot(S*(.3+r()*.4),S*.38,S*.17,p[3]);dot(S*.5,S*.38,S*.3,p[3],.12);c.fillStyle=p[0];c.beginPath();c.moveTo(0,S);c.lineTo(0,S*.75);c.quadraticCurveTo(S*.3,S*.58,S*.55,S*.72);c.quadraticCurveTo(S*.8,S*.62,S,S*.7);c.lineTo(S,S);c.fill()}
+  else if(k===1){for(let i=0;i<9;i++)flower(r()*S,r()*S,S*(.08+r()*.08),i%2?p[2]:p[3])}
+  else if(k===2){const cx=S*(.35+r()*.3),cy=S*(.35+r()*.2);c.lineWidth=Math.max(1,S/80);for(let i=0;i<26;i++){const a=i/26*6.283,L=S*(.22+r()*.14);c.strokeStyle=i%2?p[2]:p[3];c.beginPath();c.moveTo(cx+Math.cos(a)*L*.25,cy+Math.sin(a)*L*.25);c.lineTo(cx+Math.cos(a)*L,cy+Math.sin(a)*L);c.stroke();dot(cx+Math.cos(a)*L,cy+Math.sin(a)*L,S/60,p[3])}}
+  else if(k===3){for(let row=0;row<2;row++)for(let i=0;i<5;i++){const x=S*(.12+i*.19),y=S*(.32+row*.3)+r()*S*.04;dot(x,y,S*.09,p[3],.18);dot(x,y,S*.045,row?p[2]:p[3])}}
+  else if(k===4){c.fillStyle=p[0];c.fillRect(0,S*.78,S,S*.22);for(let i=0;i<3;i++){const x=S*(.2+i*.3);c.globalAlpha=.25;c.fillStyle=p[3];c.beginPath();c.moveTo(x-S*.03,0);c.lineTo(x+S*.03,0);c.lineTo(x+S*.16,S*.8);c.lineTo(x-S*.16,S*.8);c.fill();c.globalAlpha=1}for(let i=0;i<5;i++){const x=S*(.14+i*.18),h=S*(.16+r()*.06);c.fillStyle=p[0];dot(x,S*.78-h-S*.04,S*.035,p[0]);c.fillRect(x-S*.03,S*.78-h,S*.06,h)}}
+  else {for(let i=0;i<40;i++)dot(r()*S,r()*S*.8,S*(.008+r()*.014),p[3],.8);c.fillStyle=p[3];c.beginPath();c.moveTo(0,S);c.lineTo(0,S*.8);c.quadraticCurveTo(S*.5,S*.7,S,S*.82);c.lineTo(S,S);c.fill()}
+  const v=c.createRadialGradient(S/2,S/2,S*.3,S/2,S/2,S*.75);v.addColorStop(0,"#0000");v.addColorStop(1,"#0003");c.fillStyle=v;c.fillRect(0,0,S,S);
+}
+
+/* ============ Heart (ô ảnh cố định) ============
+   ẢNH THẬT: file nằm trong photos/ (01.jpg … 20.jpg), nén ~960px.
+   Thêm ảnh: đặt 21.jpg, 22.jpg… và tăng số 20 bên dưới. Trên 20 ảnh, lưới tự chuyển sang mẫu 48 ô.
+   Có thể thêm caption / credit cho từng ảnh. */
+// Mỗi người chỉ xuất hiện 1 lần (đã bỏ 06, 10, 13 vì trùng người với 01, 09, 11; 17 và 20 thay bằng 21, 22)
+const PHOTOS=[1,2,3,4,5,7,8,9,11,12,14,15,16,18,19,21,22].map(n=>({src:`photos/${String(n).padStart(2,"0")}.jpg`,caption:"",credit:"© cerberusrei.yosakoi"}));
+// Xếp ngẫu nhiên mỗi lần mở trang
+for(let i=PHOTOS.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[PHOTOS[i],PHOTOS[j]]=[PHOTOS[j],PHOTOS[i]]}
+// Các mẫu lưới: 17 ô, 20 ô (7 cột) và 48 ô (11 cột). Tự chọn mẫu nhỏ nhất đủ chỗ — không ô nào lặp ảnh.
+const LAYOUTS=[
+ {cols:7,max:560,mask:[".XX.XX.","XXXXXXX","XXXXXXX",".XXXXX.","..XXX..","...X..."],big:[[1,1,2,2],[4,0,2,2],[3,2,1,2],[4,2,2,2]],gaps:[]},
+ {cols:7,max:560,mask:[".XX.XX.","XXXXXXX","XXXXXXX",".XXXXX.","..XXX..","...X..."],big:[[1,1,2,2],[4,0,2,2],[3,2,1,2]],gaps:[]},
+ {cols:11,max:700,mask:[".XXX...XXX.","XXXXX.XXXXX","XXXXXXXXXXX","XXXXXXXXXXX",".XXXXXXXXX.","..XXXXXXX..","...XXXXX...","....XXX....",".....X....."],big:[[7,0,2,2],[2,1,2,2],[5,3,2,2],[0,2,1,2],[8,3,2,1],[3,5,2,1]],gaps:["4,2","9,1","1,4"]}
+].map(L=>{const slots=L.big.map(([c,r,w,h])=>({c,r,w,h})),used=new Set(),gaps=new Set(L.gaps);
+  slots.forEach(s=>{for(let y=0;y<s.h;y++)for(let x=0;x<s.w;x++)used.add((s.c+x)+","+(s.r+y))});
+  L.mask.forEach((row,r)=>[...row].forEach((ch,c)=>{const k=c+","+r;if(ch==="X"&&!used.has(k)&&!gaps.has(k))slots.push({c,r,w:1,h:1})}));
+  return {...L,rows:L.mask.length,slots}});
+const LAY=LAYOUTS.find(L=>L.slots.length>=PHOTOS.length)||LAYOUTS[LAYOUTS.length-1], slots=LAY.slots;
+const sampleURL=(seed,S)=>{const c=document.createElement("canvas");c.width=c.height=S;paint(c.getContext("2d"),S,seed);return c.toDataURL("image/jpeg",.85)};
+const photoAt=k=>PHOTOS[k]||null;
+const srcOf=k=>photoAt(k)?photoAt(k).src:sampleURL(k,slots[k].w>1?480:240);
+function renderHeart(){
+  const el=$("#heart");
+  el.style.cssText=`grid-template-columns:repeat(${LAY.cols},minmax(0,1fr));grid-template-rows:repeat(${LAY.rows},minmax(0,1fr));aspect-ratio:${LAY.cols}/${LAY.rows};max-width:${LAY.max}px`;
+  el.innerHTML=slots.map((s,k)=>{const dl=Math.round(Math.hypot(s.c+s.w/2-LAY.cols/2,s.r+s.h/2-LAY.rows*.4)*110);
+    return `<button type="button" role="listitem" data-k="${k}" style="grid-column:${s.c+1}/span ${s.w};grid-row:${s.r+1}/span ${s.h};transition-delay:${dl}ms" aria-label="Memory ${k+1}"><img alt="" src="${esc(srcOf(k))}"></button>`}).join("");
+  $("#heartNote").hidden=PHOTOS.length>=slots.length;
+}
+renderHeart();
+const heartIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){$("#heart").classList.add("in");heartIO.disconnect()}},{threshold:.2});
+heartIO.observe($("#heart")); setTimeout(()=>$("#heart").classList.add("in"),5000);
+$("#heart").addEventListener("click",e=>{const b=e.target.closest("button");if(b)openTile(+b.dataset.k)});
+function openTile(k){
+  const b=$("#vB"),p=photoAt(k); b.innerHTML="";
+  if(p){const img=new Image();img.src=p.src;img.alt=p.caption||"Memory";b.append(img);$("#vT").textContent=p.caption||"Hanabi memory";$("#vS").textContent=p.credit||""}
+  else{const c=document.createElement("canvas");c.width=c.height=720;paint(c.getContext("2d"),720,k);b.append(c);$("#vT").textContent=t("sample")+" #"+(k+1);$("#vS").textContent=t("sample_by")}
+  $("#dView").showModal();
+}
+
+/* ============ Pháo hoa (canvas, chỉ chạy khi section đang hiện) ============ */
+{
+  const fw=$("#fw"), sec=$("#day"), fx=fw.getContext("2d");
+  const COLS=["#f3dfb5","#e9cf9f","#e9b8c7","#f6cdd9","#dfe5ee","#ffffff"];
+  const calm=matchMedia("(prefers-reduced-motion: reduce)");
+  let W=0,H=0,dpr=1,parts=[],rockets=[],raf=0,visible=false,timer=0;
+  const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=sec.clientWidth;H=sec.clientHeight;fw.width=W*dpr;fw.height=H*dpr;fx.setTransform(dpr,0,0,dpr,0,0)};
+  const fwRO=new ResizeObserver(size); fwRO.observe(sec);
+  function burst(x,y){
+    const n=W<600?42:64, c1=COLS[Math.floor(Math.random()*COLS.length)], c2=COLS[Math.floor(Math.random()*COLS.length)], sp=W<600?2.6:3.6;
+    for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.08,v=sp*(.55+Math.random()*.45);
+      parts.push({x,y,px:x,py:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,decay:.008+Math.random()*.008,c:i%3?c1:c2,r:1.6+Math.random()*1.4})}
+    loop();
+  }
+  function launch(x,y){rockets.push({x,y:H*.92>y+260?y+260:H*.9,tx:x,ty:y,v:7+Math.random()*2});loop()}
+  function step(){
+    fx.clearRect(0,0,W,H);
+    for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.y-=r.v;r.v*=.985;
+      fx.strokeStyle="rgba(180,147,85,.55)";fx.lineWidth=1.4;fx.beginPath();fx.moveTo(r.tx,r.y);fx.lineTo(r.tx,r.y+16);fx.stroke();
+      if(r.y<=r.ty||r.v<1.5){burst(r.tx,r.y);rockets.splice(i,1)}}
+    for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.px=p.x;p.py=p.y;p.vx*=.975;p.vy=p.vy*.975+.035;p.x+=p.vx;p.y+=p.vy;p.life-=p.decay;
+      if(p.life<=0){parts.splice(i,1);continue}
+      fx.globalAlpha=Math.min(1,p.life*1.4);fx.strokeStyle=p.c;fx.lineWidth=p.r;fx.beginPath();fx.moveTo(p.px,p.py);fx.lineTo(p.x,p.y);fx.stroke();
+      if(Math.random()<.04){fx.fillStyle=p.c;fx.fillRect(p.x,p.y,1.6,1.6)}}
+    fx.globalAlpha=1;
+    raf=(parts.length||rockets.length)?requestAnimationFrame(step):0;
+  }
+  const loop=()=>{if(!raf)raf=requestAnimationFrame(step)};
+  const hb=$(".hb");
+  const spot=()=>{const s=sec.getBoundingClientRect(),h=hb.getBoundingClientRect();
+    return {x:W*(.12+Math.random()*.76),y:Math.max(40,(h.top-s.top)+(Math.random()*.9-.35)*h.height)}};
+  function show(){if(calm.matches||document.hidden||!visible||rockets.length>2||parts.length>400)return;const p=spot();launch(p.x,p.y)}
+  function start(){if(timer||calm.matches)return;[0,450,900].forEach(d=>setTimeout(show,d));timer=setInterval(show,2600)}
+  function stop(){clearInterval(timer);timer=0}
+  const fwIO=new IntersectionObserver(es=>{visible=es[0].isIntersecting;visible?start():stop()},{threshold:.15});
+  fwIO.observe(hb);
+  hb.addEventListener("click",e=>{if(calm.matches||parts.length>600)return;const s=sec.getBoundingClientRect();burst(e.clientX-s.left,e.clientY-s.top)});
+}
+
+/* export: poster 2400 × 3000 */
+let expBlob=null;
+$("#exp").onclick=async()=>{
+  const W=2400,H=3000,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),nv="#272a4a";
+  x.fillStyle="#F8F7F3";x.fillRect(0,0,W,H);
+  const g=x.createRadialGradient(W/2,H*.6,0,W/2,H*.6,W*.6);g.addColorStop(0,"#e2e0e6");g.addColorStop(1,"#F8F7F3");x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle=nv;x.textAlign="center";
+  try{const lg=new Image();lg.src="logo-mask.png";await lg.decode();const t2=document.createElement("canvas");t2.width=t2.height=300;const tx=t2.getContext("2d");
+    tx.drawImage(lg,0,0,300,300);tx.globalCompositeOperation="source-in";tx.fillStyle=nv;tx.fillRect(0,0,300,300);x.drawImage(t2,W/2-150,240)}catch(e){}
+  const tint=async(src,w,h,cx,top)=>{try{const im=new Image();im.src=src;await im.decode();const t3=document.createElement("canvas");t3.width=w;t3.height=h;const c3=t3.getContext("2d");
+    c3.drawImage(im,0,0,w,h);c3.globalCompositeOperation="source-in";c3.fillStyle=nv;c3.fillRect(0,0,w,h);x.drawImage(t3,cx-w/2,top)}catch(e){}};
+  await tint("title-happy.png",820,418,W/2,560);
+  await tint("title-caps.png",1500,190,W/2,1010);
+  x.font="500 72px 'Cormorant Garamond',serif";x.fillText("20050220 – 20270220",W/2,1290);
+  const imgs=[...$$("#heart img")];await Promise.all(imgs.map(i=>i.decode().catch(()=>{})));
+  const gw=LAY.cols>8?1600:1400,cell=(gw-(LAY.cols-1)*22)/LAY.cols,ox=(W-gw)/2,oy=1380;
+  slots.forEach((s,k)=>{const im=imgs[k];if(!im||!im.naturalWidth)return;const w=s.w*cell+(s.w-1)*22,h=s.h*cell+(s.h-1)*22,px=ox+s.c*(cell+22),py=oy+s.r*(cell+22);
+    const r=Math.max(w/im.naturalWidth,h/im.naturalHeight),sw=w/r,sh=h/r;x.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,px,py,w,h)});
+  x.font="500 64px 'Be Vietnam Pro',sans-serif";x.fillText("A HEART MADE OF MEMORIES",W/2,2700);
+  await tint("title-sign.png",520,130,W/2,2770);
+  x.font="400 36px 'Be Vietnam Pro',sans-serif";x.globalAlpha=.75;x.fillText("Photos © cerberusrei.yosakoi",W/2,2960);x.globalAlpha=1;
+  try{c.toBlob(b=>{expBlob=b;const u=URL.createObjectURL(b);$("#expImg").innerHTML=`<img alt="Tokyo Hanabi heart" src="${u}">`;$("#dExp").showModal()},"image/png")}catch(e){}
+};
+$("#expSave").onclick=async()=>{
+  if(!expBlob)return;
+  try{const a=document.createElement("a");a.href=URL.createObjectURL(expBlob);a.download="tokyo-hanabi-heart.png";document.body.append(a);a.click();a.remove()}catch(e){}
+  $("#dExp .dh p").textContent=t("dl_fail");
+};
+
+/* ============ Messages ============ */
+const SAMPLE_MSGS=[
+ {role:"cur",name:"Người gửi mẫu",gen:"Thành viên hiện tại",country:"Việt Nam",lang:"vi",text:"Cảm ơn Hanabi vì đã cho mình một nơi để thuộc về. Những buổi tập đến khuya, những lần cùng nhau đứng sau cánh gà chờ nhạc nổi lên — mình sẽ mang theo tất cả, dù sau này có đi xa đến đâu."},
+ {role:"ob",name:"サンプル",gen:"OG",country:"日本",lang:"ja",text:"あの夏の舞台を、今でもはっきり覚えています。後輩たちが受け継いでくれる花火が、これからも大きく咲きますように。お誕生日おめでとう、東京花火。"},
+ {role:"sup",name:"サンプル",gen:"HANABI SUPPORTER",country:"日本",lang:"ja",text:"初めて演舞を見たあの日から、ずっと応援しています。観客に届けてくれたすべての笑顔に、ありがとう。Happy Tokyo Hanabi Day！"},
+ {role:"rel",name:"Người đồng hành (mẫu)",gen:"Đối tác",country:"Việt Nam",lang:"vi",text:"Được đồng hành cùng các bạn là một niềm vui. Chúc Hanabi luôn giữ được ngọn lửa này."},
+ {role:"ob",name:"Một OB (mẫu)",gen:"OB",country:"Việt Nam",lang:"vi",text:"Rời đội đã lâu, nhưng mỗi lần nghe lại bài nhạc ấy tim vẫn đập theo nhịp naruko. Hanabi là tuổi trẻ của mình. Chúc mừng sinh nhật, và cảm ơn các em đã giữ cho ngọn lửa ấy cháy tiếp."},
+ {role:"cur",name:"サンプル",gen:"現役メンバー",country:"",lang:"ja",text:"先輩たちが残してくれた光を、私たちの手でもっと遠くまで届けます。"},
+ {role:"sup",name:"Ẩn danh",gen:"Hanabi Supporter",country:"Việt Nam",lang:"vi",text:"Chỉ là một khán giả nhỏ, nhưng mỗi lần các bạn bước ra sân khấu là một lần mình thấy mùa hè quay lại."},
+ {role:"ob",name:"Một OG (mẫu)",gen:"OG",country:"Việt Nam",lang:"vi",text:"Những người bạn thân nhất của mình đều gặp ở phòng tập ấy. Dù sau này thế nào, chúng ta vẫn mãi là Hanabiko. Chúc mừng sinh nhật!"},
+ {role:"cur",name:"Người gửi mẫu",gen:"Thành viên hiện tại",country:"Việt Nam",lang:"vi",text:"Năm đầu tiên ở Hanabi, mình học được rằng một điệu múa đẹp không đến từ một người, mà từ cả đội cùng thở chung một nhịp."}
+];
+store.messages=SAMPLE_MSGS.map((m,k)=>({...m,id:"s"+k,disp:"real"}));
+let filter="all";
+const roleName=r=>t("r_"+r);
+const shownName=m=>m.disp==="anon"||!m.name?t("anon"):m.name;
+function renderCards(){
+  const list=store.messages.filter(m=>(m.lang===lang||m.lang==="en")).filter(m=>filter==="all"||(filter==="fr"?(m.role==="rel"||m.role==="sup"):m.role===filter));
+  // Mỗi lời nhắn là một tờ note gấp lại; độ nghiêng/lệch cố định theo id để không nhảy khi lọc
+  const seed=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))|0;return rng(h)};
+  $("#cards").innerHTML=list.map((m,k)=>{const r=seed(m.id),rot=((r()*2-1)*6).toFixed(1),dy=Math.round((r()*2-1)*12);
+    return `<button class="note c${k%3} reveal" type="button" data-id="${esc(m.id)}" style="--r:${rot}deg;--y:${dy}px" aria-label="${esc(t("open_note"))}: ${esc(shownName(m))}"><span class="seal" aria-hidden="true">♡</span><span class="nw"><b>${esc(shownName(m))}</b><small>${esc(m.gen||roleName(m.role))}</small></span></button>`}).join("")||`<p class="empty">—</p>`;
+  $$("#cards .reveal").forEach(el=>revealIO.observe(el));
+}
+$("#cards").addEventListener("click",e=>{
+  const b=e.target.closest(".note"); if(!b)return; const m=store.messages.find(x=>x.id===b.dataset.id); if(!m)return;
+  $("#vT").textContent=shownName(m); $("#vS").textContent=[m.gen||roleName(m.role),m.country,m.lang.toUpperCase()].filter(Boolean).join(" · ");
+  $("#vB").innerHTML=`<div class="letter"><p class="full-msg ${m.lang==="ja"?"ja":""}" lang="${esc(m.lang)}">${esc(m.text)}</p><p class="sig">— ${esc(shownName(m))}</p></div>`;
+  $("#dView").showModal();
+});
+$$(".chip[data-f]").forEach(b=>b.onclick=()=>{filter=b.dataset.f;$$(".chip[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));renderCards()});
+
+/* ============ Reveal on scroll ============ */
+const revealIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");revealIO.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+$$(".reveal").forEach(el=>revealIO.observe(el));
+setTimeout(()=>$$(".reveal").forEach(el=>el.classList.add("in")),6000);
+
+/* ============ Hero particles & parallax ============ */
+function particles(box,petals,flakes){
+  const r=rng(petals*31+flakes);let h="";
+  for(let i=0;i<petals;i++)h+=`<i class="petal" style="left:${(r()*110).toFixed(1)}%;animation-duration:${(16+r()*12).toFixed(1)}s;animation-delay:-${(r()*24).toFixed(1)}s;scale:${(.6+r()*.7).toFixed(2)}"></i>`;
+  for(let i=0;i<flakes;i++)h+=`<i class="flake" style="left:${(r()*100).toFixed(1)}%;animation-duration:${(18+r()*14).toFixed(1)}s;animation-delay:-${(r()*30).toFixed(1)}s;opacity:${(.25+r()*.45).toFixed(2)}"></i>`;
+  box.innerHTML=h;
+}
+particles($("#fx1"),matchMedia("(max-width:760px)").matches?7:12,18);
+particles($("#fx2"),6,14);
+$("#forever .branch").innerHTML=$("#branch").innerHTML.replace(/<defs>[\s\S]*?<\/defs>/,"");
+const nav=$("#nav"), moon=$("#moon"), hills=$("#hills"); let tick=false;
+addEventListener("scroll",()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const y=scrollY;nav.classList.toggle("solid",y>innerHeight*.7);if(y<innerHeight&&!matchMedia("(prefers-reduced-motion: reduce)").matches){moon.style.transform=`translateY(${y*.25}px)`;hills.style.transform=`translateY(${y*.1}px)`}tick=false})},{passive:true});
+
+/* nav */
+const menu=$("#menu"), burger=$("#burger");
+burger.onclick=()=>{const o=menu.classList.toggle("open");burger.setAttribute("aria-expanded",o)};
+menu.addEventListener("click",e=>{if(e.target.closest("a")){menu.classList.remove("open");burger.setAttribute("aria-expanded","false")}});
+
+/* ============ Dialogs ============ */
+$$("dialog").forEach(dl=>{dl.addEventListener("click",e=>{if(e.target===dl||e.target.closest("[data-close]"))dl.close()})});
+const opened={};
+const openForm=(id,form,done)=>{$(form).hidden=false;$(done).hidden=true;opened[id]=Date.now();$(id).showModal()};
+$("#openMsg").onclick=()=>openForm("#dMsg","#fMsg","#mDone");
+let sends=0;
+const spam=(hp,id)=>{if($(hp).value)return "e_spam";if(Date.now()-(opened[id]||0)<3000)return "e_spam";if(sends>=5)return "e_cap";return null};
+const uid=()=>Math.random().toString(36).slice(2,10);
+
+function showDone(box,form,k){
+  $(form).hidden=true; const b=$(box); b.hidden=false;
+  b.innerHTML=`<b>${esc(t(k))}</b><p>${esc(t("ok_demo"))}</p><button class="btn ghost small" type="button">${esc(t("again"))}</button>`;
+  b.querySelector("button").onclick=()=>{b.hidden=true;$(form).hidden=false};
+}
+
+/* message form */
+$("#mText").addEventListener("input",e=>{$("#mCnt").textContent=e.target.value.length+" / 1000"});
+$("#fMsg").addEventListener("submit",async e=>{
+  e.preventDefault(); const err=$("#mErr"); err.textContent="";
+  const disp=$("#mDisp").value, name=$("#mName").value.trim(), text=$("#mText").value.trim();
+  const bad=spam("#mWeb","#dMsg")||(disp!=="anon"&&!name&&"e_name")||((text.length<5||text.length>1000)&&"e_text")||(!$("#mOk").checked&&"e_consent");
+  if(bad){err.textContent=t(bad);return}
+  await api.submitMessage({id:uid(),name:disp==="anon"?"":name,role:$("#mRole").value,gen:$("#mGen").value.trim(),country:$("#mCountry").value.trim(),lang:$("#mLang").value,disp,text,at:Date.now()});
+  sends++; e.target.reset(); $("#mLang").value=lang; $("#mCnt").textContent="0 / 1000";
+  showDone("#mDone","#fMsg","ok_msg"); refreshAdminCounts();
+});
+
+/* admin (demo): chỉ duyệt lời nhắn */
+const refreshAdminCounts=()=>{$("#nM").textContent=store.pendingMsgs.length};
+function renderAdmin(){
+  refreshAdminCounts(); const L=$("#admList"); L.innerHTML="";
+  if(!store.pendingMsgs.length){L.innerHTML=`<p class="empty">${esc(t("none"))}</p>`;return}
+  store.pendingMsgs.forEach(it=>{
+    const d=document.createElement("div"); d.className="q m";
+    d.innerHTML=`<div><p><b>${esc(it.disp==="anon"||!it.name?t("anon"):it.name)}</b> · ${esc(it.gen||roleName(it.role))}</p><p class="sub">${esc(it.text)}</p><div class="row"><button class="btn small" type="button" data-a="1">${esc(t("approve"))}</button><button class="btn ghost small" type="button" data-a="0">${esc(t("reject"))}</button></div></div>`;
+    d.querySelectorAll("button").forEach(b=>b.onclick=async()=>{await api.moderate("m",it.id,b.dataset.a==="1");renderAdmin();renderCards()});
+    L.append(d);
+  });
+}
+$("#openAdmin").onclick=()=>{renderAdmin();$("#dAdm").showModal()};
+
+/* nhạc nền: chỉ phát sau khi người xem bấm; nhỏ tiếng; tạm dừng khi rời tab */
+{
+  const a=$("#bgm"), b=$("#bgmBtn"); let want=false;
+  a.volume=.35;
+  const sync=()=>b.setAttribute("aria-pressed",String(!a.paused));
+  b.addEventListener("click",async()=>{
+    if(a.paused){want=true;try{await a.play()}catch(e){want=false}}else{want=false;a.pause()}
+    sync();
+  });
+  a.addEventListener("play",sync);a.addEventListener("pause",sync);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)a.pause();else if(want)a.play().catch(()=>{})});
+}
+
+/* ============ Về Tokyo Hanabi — tóm tắt từ tokyohanabi-official.com (東京花火とは / 演舞紹介) ============ */
+const TEAM={
+ vi:{kick:"",h:"Về Tokyo Hanabi",lead:"Đội Yosakoi của Đại học Waseda (Tokyo, Nhật Bản), thành lập năm 2005.",
+  stats:[["2005","Năm thành lập"],["~150","Thành viên sinh viên"],["8","Bộ phận vận hành"],["22","Bài diễn qua các năm"]],
+  cols:[
+   ["Phong cách","<p>Là một trong số ít đội sinh viên theo đuổi phong cách Kōchi – phong cách mang đậm tinh thần của vùng đất khai sinh ra Yosakoi.</p><p>Cả nam vũ lẫn nữ vũ đều đề cao âm thanh rộn ràng của naruko trong từng động tác. Nếu nam vũ gây ấn tượng bởi sự mạnh mẽ, dứt khoát, thì nữ vũ lại mang nét duyên dáng, uyển chuyển với những chiếc quạt được sử dụng trong vũ đạo.</p><p>Đặc biệt, Tokyo Hanabi là đội sinh viên duy nhất sử dụng <b>matoi</b> – cây trượng truyền thống với chiếc đèn lồng trên đỉnh, được phất cao dẫn lối cho các vũ công trong mỗi màn trình diễn.</p>"]],
+  deptH:"8 bộ phận",depts:["Luyện tập · đội hình","Kế hoạch · sự kiện","Truyền thông · SNS, chụp ảnh","Trang phục · trang điểm","Mỹ thuật · biển hiệu, xe diễn","Đối ngoại · nhận lời mời diễn","Kế toán","Tài trợ"],
+  enbuH:"Các bài diễn 2005 – 2026",awH:"Thành tích nổi bật",awAll:"Xem toàn bộ thành tích (2006 – 2026)",
+  src:"Nguồn: trang chính thức",links:["Trang chính thức","YouTube","X"]},
+ ja:{kick:"東京花火とは",h:"About Tokyo Hanabi",lead:"早稲田大学よさこいチーム 東京花火。",
+  stats:[["2005","結成"],["~150","学生メンバー"],["8","運営の部"],["22","歴代演舞"]],
+  cols:[
+   ["スタイル","<p>私たち「早稲田大学よさこいチーム東京花火」は2005年に結成され、現在150人ほどの学生メンバーで活動しているよさこいサークルです。学生では珍しい高知系のチームであり、男振り・女振りともに鳴子の音を重視した演舞が特徴です。また女振りは扇子を用いた優雅な舞も取り入れているほか、纏（まとい）も演舞に取り入れています。</p>"]],
+  deptH:"8つの部",depts:["練習部 · 練習・隊列","企画部 · イベント企画","メディア部 · SNS・撮影","衣装部 · 衣装・メイク","美術部 · 看板・地方車","渉外部 · 依頼演舞","会計部 · 資金管理","協賛部 · 外部協賛"],
+  enbuH:"歴代演舞 2005 – 2026",awH:"主な受賞歴",awAll:"受賞歴をすべて見る（2006 – 2026）",
+  src:"出典：公式サイト",links:["公式サイト","YouTube","X"]}
+};
+// [năm, tên, phiên âm]. Phiên âm theo cách ghi trên YouTube (Mai-Doro theo kênh chính thức); Gekka, Ayakashi do người dùng xác nhận
+const ENBU=[[5,"お祭りダンス","Omatsuri Dance"],[6,"飛翔","Hisho"],[7,"月華","Gekka"],[8,"爛漫","Ranman"],[9,"妖","Ayakashi"],[10,"万華鏡","Mangekyo"],[11,"いろは","Iroha"],[12,"からくり","Karakuri"],[13,"胡蝶の夢","Kocho no Yume"],[14,"かさね","Kasane"],[15,"藤結び","Fujimusubi"],[16,"花かるた","Hanakaruta"],[17,"舞灯籠","Mai-Doro"],[18,"ハヰカラ","Haikara"],[19,"あそばせ","Asobase"],[20,"かみはかり","Kamihakari"],[21,"千斗星","Chitose"],[22,"うらら","Urara"],[23,"はれびより","Harebiyori"],[24,"天つかさ","Amatsukasa"],[25,"彩の輪","Ironowa"],[26,"ときあかり","Tokiakari"]];
+const FEST={tokyo:["Tokyo Yosakoi","東京よさこい"],shonan:["Shonan Yosakoi","湘南よさこい"],shonan2:["Shonan Yosakoi 2","湘南よさこい祭り2"],tosa:["Tosa Gakusei Yosakoi","土佐学生よさこい"],toyama:["Toyama Yosakoi","富山のよさこい祭り"],kyoto:["Kyoto Sakura Yosakoi","京都さくらよさこい"],koiya:["Koiya Matsuri","こいや祭り"],yokkaichi:["Yokkaichi Yosakoi","四日市よさこい祭り"],hama:["Hamamatsu Ganko Matsuri","浜松がんこ祭"],hikari:["Yosakoi in Hikarigaoka","よさこい祭りin光が丘"],harajuku:["Harajuku Omotesando Genki Matsuri","原宿表参道元氣祭スーパーよさこい"],tokaido:["Yosakoi Tokaido","よさこい東海道"]};
+// [năm, lễ hội, tiếng Việt, tiếng Nhật (theo trang chính thức)]
+const AW=[
+ [2026,"tosa","Giải đặc biệt","よさこい大好きおだち賞"],[2026,"toyama","Hạng 7","第7位 能登和っちゃ賞"],
+ [2025,"shonan","Hạng 3 · hạng mục Street","ストリートパフォーマンス部門 第3位"],[2025,"toyama","Giải đặc biệt của Ban giám khảo","審査員特別賞"],
+ [2024,"kyoto","Giải Xuất sắc","優秀賞"],[2024,"shonan","Giải Nhất · hạng mục Stage","ステージパフォーマンス部門 大賞"],[2024,"tosa","Giải đặc biệt","まっこと映えるで賞"],[2024,"toyama","Hạng 7 · kèm giải đặc biệt của Thị trưởng Toyama","第7位（能登わっちゃ賞・富山市長特別賞）"],[2024,"tokyo","Giải Bạc","銀賞（豊島法人賞、伊江村 村長賞）"],
+ [2023,"shonan","Hạng 3 · hạng mục Street","ストリートパフォーマンス部門 第3位"],[2023,"tosa","Giải đặc biệt","まっこと映えるで賞"],[2023,"koiya","Giải đặc biệt · Diễu hành","特別賞（パレード賞）"],[2023,"toyama","Hạng 8 · kèm giải đặc biệt của Thị trưởng Toyama","第8位（どんGARA！祭り賞・富山市長特別賞）"],[2023,"tokyo","Giải Vàng","金賞（豊島区議会議長賞）"],
+ [2022,"tosa","Giải đặc biệt","まっことばえるで賞"],[2022,"tokyo","Đại giải · Giải Thống đốc Tokyo","大賞（東京都知事賞）"],[2022,"yokkaichi","Giải sân khấu Ichibangai Arcade","一番街アーケード会場賞"],
+ [2019,"shonan","Hạng 3 · hạng mục Stage","ステージパフォーマンス部門 第3位"],[2019,"shonan2","Giải Nhất · hạng mục Street","ストリートパフォーマンス部門 大賞"],
+ [2018,"tokyo","Giải của Thị trưởng Minowa (Nagano)","長野県箕輪町長賞"],
+ [2017,"hama","Hạng 3 · hạng mục Sinh viên U-40","学生U-40 第3位"],[2017,"shonan","Hạng 3 · hạng mục Stage","ステージパフォーマンス部門 第3位"],[2017,"hikari","Giải đặc biệt","青森鰺ヶ沢町観光協会賞"],
+ [2015,"shonan","Hạng 3 · hạng mục Stage","ステージパフォーマンス部門 第3位"],[2015,"shonan","Hạng 3 · hạng mục Street","ストリートパフォーマンス部門 第3位"],[2015,"tokyo","Giải Doanh nghiệp","企業賞（エースコック賞）"],
+ [2014,"shonan","Á giải · hạng mục Stage","ステージパフォーマンス部門 準大賞"],
+ [2013,"shonan","Giải Nhất · hạng mục Street","ストリートパフォーマンス部門 大賞"],[2013,"hikari","Giải Thống đốc tỉnh Kōchi","高知県知事賞"],
+ [2012,"hikari","Giải Quận trưởng Nerima","練馬区長賞"],[2012,"tokyo","Giải Toshima Mirai","豊島未来賞（日立プラントテクノロジー賞）"],[2012,"hama","Giải đặc biệt","ヤイ賞"],
+ [2011,"shonan","Giải đặc biệt của Ban giám khảo · Street","ストリート審査員特別賞"],[2011,"tokyo","Giải Doanh nghiệp","企業賞（ビックカメラ賞）"],[2011,"tokaido","Giải đặc biệt","南駿農業協同組合賞"],
+ [2010,"harajuku","Giải đặc biệt của Ban giám khảo","審査員特別賞"],
+ [2009,"hama","Giải đặc biệt","ヤイ賞"],
+ [2008,"shonan","Giải Naruko","鳴子大賞"],[2008,"harajuku","Được chọn diễn tại Omotesando (thứ Bảy)","表参道演舞 土曜選考枠"],[2008,"hama","Giải của báo Chunichi","中日新聞社賞"],
+ [2007,"hikari","Giải đặc biệt","いつもニコニコ笑顔で賞"],[2007,"tokyo","Giải Vàng · Trang phục","金賞（衣装賞）"],
+ [2006,"tokyo","Giải Toshima Mirai","豊島未来賞"]
+];
+const AW_HI=[[2024,"shonan",0],[2023,"tokyo",0],[2022,"tokyo",0],[2019,"shonan2",0],[2014,"shonan",0],[2013,"shonan",0]];
+function renderTeam(){
+  const L=TEAM[lang]||TEAM.vi, ja=lang==="ja", F=k=>FEST[k][ja?1:0], A=a=>ja?a[3]:a[2];
+  const pick=([y,f,i])=>AW.filter(a=>a[0]===y&&a[1]===f)[i]||AW.find(a=>a[0]===y&&a[1]===f);
+  const row=a=>`<li><b>${a[0]}</b><span>${esc(A(a))}<small>${esc(F(a[1]))}</small></span></li>`;
+  $("#teamBox").innerHTML=`<div class="reveal in">${L.kick?`<p class="kicker" lang="ja">${esc(L.kick)}</p>`:""}<h2 class="h2">${esc(L.h)}</h2><p class="lead">${esc(L.lead)}</p></div>
+  <div class="stats">${L.stats.map(s=>`<div class="stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("")}</div>
+  <div class="tcols">${L.cols.map(c=>`<div class="tcol"><h3>${esc(c[0])}</h3>${c[1]}</div>`).join("")}</div>
+  <h3 class="tsub">${esc(L.enbuH)}</h3><div class="enbu" role="list">${ENBU.slice().reverse().map(([y,n,r])=>`<div class="en${y===26?" now":""}" role="listitem"><i>${2000+y}</i><b lang="ja">${esc(n)}</b>${r?`<small>${esc(r)}</small>`:""}</div>`).join("")}</div>
+  <p class="tsrc">${esc(L.src)}: <a href="https://www.tokyohanabi-official.com/" target="_blank" rel="noopener">tokyohanabi-official.com</a></p>`;
+}
+
+/* ============ Những Kỷ Niệm Không Quên: polaroid trên dây kẹp ============
+   Thêm ảnh: đặt file vào memories/ rồi thêm dòng vào đúng năm bên dưới. */
+const MEM={
+ 2024:[{src:"memories/ysf2024-01.jpg",cap:"10 · 05 · 2024"},{src:"memories/ysf2024-02.jpg",cap:"10 · 05 · 2024"},{src:"memories/ysf2024-03.jpg"},{src:"memories/ysf2024-04.jpg"},{src:"memories/ysf2024-05.jpg"},{src:"memories/ysf2024-06.jpg"},{src:"memories/ysf2024-07.jpg"},{src:"memories/ysf2024-08.jpg"}],
+ 2025:[{src:"memories/ysf2025-01.jpg"},{link:"https://drive.google.com/file/d/1RCIG5oLZuYVqtuRPFD-SUIhWk3p-s9aR/view?usp=sharing",thumb:"memories/ysf2025-drive.jpg"}],
+ 2026:[{src:"memories/ysf2026-01.jpg",cap:"10 · 05 · 2026"},{src:"memories/ysf2026-02.jpg",cap:"10 · 05 · 2026"},{src:"memories/ysf2026-03.jpg",cap:"10 · 05 · 2026"},{src:"memories/ysf2026-04.jpg",cap:"10 · 05 · 2026"},{src:"memories/ysf2026-05.jpg",cap:"10 · 05 · 2026"}]
+};
+let memY="2024";
+// Mỗi dây tối đa 4 tấm; nhiều hơn thì chia đều ra nhiều dây (8 tấm = 2 dây × 4)
+function renderMem(){
+  const list=MEM[memY]||[], all=list.map((p,k)=>({...p,k}));
+  const blank=list.length<2; // dây chỉ có 0–1 tấm thì treo thêm một tấm chờ ảnh
+  const tot=all.length+(blank?1:0), rows=Math.max(1,Math.ceil(tot/4)), per=Math.ceil(tot/rows);
+  let out="";
+  for(let ri=0;ri<rows;ri++){
+    const items=all.slice(ri*per,(ri+1)*per), withBlank=blank&&ri===rows-1;
+    out+=`<div class="mscroll"><div class="mline" role="list" style="min-width:calc(${items.length+(withBlank?1:0)} * var(--pw) * .95)">${memRow(items,withBlank,list.length,+memY*7+ri)}</div></div>`;
+  }
+  $("#mline").innerHTML=out;
+  $(".mhint").hidden=!list.length;
+}
+function memRow(items,blank,count,seed){
+  const n=items.length+(blank?1:0), sag=Math.min(60,30+n*8), r=rng(seed);
+  const y=x=>22+sag*4*x*(1-x);
+  let h="";
+  const pos=i=>{const x=(i+.5)/n;return {x,top:y(x)-26,rot:((r()*2-1)*5).toFixed(1),d:(-r()*5).toFixed(1)}};
+  items.forEach((p,i)=>{const s=pos(i);
+    if(p.link){h+=`<div class="pol" role="listitem" style="left:${(s.x*100).toFixed(2)}%;top:${s.top.toFixed(0)}px;--r:${s.rot}deg;--d:${s.d}s"><i class="pin" aria-hidden="true"></i><a class="plink" href="${esc(p.link)}" target="_blank" rel="noopener"><span class="pph"${p.thumb?` style="background:linear-gradient(rgba(20,28,44,.35),rgba(20,28,44,.62)),url('${esc(p.thumb)}') center/cover"`:""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><b>${esc(t("mem_drive"))}</b><small>Google Drive ↗</small></span><span class="cap">YSF ${memY}</span></a></div>`;return}
+    h+=`<div class="pol" role="listitem" style="left:${(s.x*100).toFixed(2)}%;top:${s.top.toFixed(0)}px;--r:${s.rot}deg;--d:${s.d}s"><i class="pin" aria-hidden="true"></i><button type="button" data-k="${p.k}" aria-label="Yosakoi Summer Festival ${memY} · ${k1(p.k)}"><span class="pph"><img src="${esc(p.src)}" alt="" loading="lazy"></span><span class="cap">${esc(p.cap||"YSF "+memY)}</span></button></div>`});
+  if(blank){const s=pos(items.length);
+    h+=`<div class="pol" role="listitem" style="left:${(s.x*100).toFixed(2)}%;top:${s.top.toFixed(0)}px;--r:${s.rot}deg;--d:${s.d}s"><i class="pin" aria-hidden="true"></i><div class="blank"><span class="pph">${esc(t(count?"mem_more":"mem_soon"))}</span><span class="cap">YSF ${memY}</span></div></div>`}
+  return `<svg class="rope" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path class="r1" d="M0 22 Q500 ${22+2*sag} 1000 22" vector-effect="non-scaling-stroke"/><path class="r2" d="M0 22 Q500 ${22+2*sag} 1000 22" vector-effect="non-scaling-stroke"/></svg>`+h;
+}
+function k1(k){return "#"+(k+1)}
+$("#mline").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;const p=MEM[memY][+b.dataset.k];
+  $("#vT").textContent="Yosakoi Summer Festival "+memY;$("#vS").textContent=p.cap||"";
+  $("#vB").innerHTML=`<img src="${esc(p.src)}" alt="Yosakoi Summer Festival ${memY}">`;$("#dView").showModal()});
+$$(".chip[data-y]").forEach(b=>b.onclick=()=>{memY=b.dataset.y;$$(".chip[data-y]").forEach(x=>x.setAttribute("aria-pressed",x===b));renderMem()});
+
+/* language */
+function setLang(l){
+  lang=l; document.documentElement.lang=l==="ja"?"ja":l;
+  $$("[data-i]").forEach(el=>{el.textContent=t(el.dataset.i)});
+  $$(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+  try{$("#mLang").value=l}catch(e){}
+  renderCards(); renderTeam(); renderMem();
+  try{localStorage.setItem("sk-lang",l)}catch(e){}
+}
+$$(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+let saved="vi"; try{saved=localStorage.getItem("sk-lang")||"vi"}catch(e){}
+const asked=new URLSearchParams(location.search).get("lang"); if(T[asked])saved=asked; // liên kết từ bản tiếng Nhật: ?lang=ja
+setLang(T[saved]?saved:"vi");
+$$("#home .hx").filter(e=>getComputedStyle(e).display!=="none").forEach((e,i)=>{e.style.animationDelay=(.3+i*.5).toFixed(1)+"s"});
+}
+</script>
+</body>
+</html>

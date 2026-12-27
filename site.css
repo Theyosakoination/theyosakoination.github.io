@@ -266,5 +266,6 @@ div.team:hover{border-color:var(--line)}
 .who.tribute{position:relative;width:fit-content;max-width:100%;padding:18px 24px 18px 18px;border:1px solid #d9a520;background:linear-gradient(135deg,#fff8dd,#fbe7a1 55%,#fff6d2);box-shadow:0 4px 26px #e0ad2d59}.who.tribute p{margin-bottom:0}
 @keyframes twinkle{from{opacity:.1}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.gilt,.tribute::before,.tribute::after{animation:none}}
+main>.feature.t-cobalt.backed .btn.line,main>.feature.t-cobalt.backed .btn:hover{background:transparent;color:#fff;border-color:#fff}main>.feature.t-cobalt.backed .btn.line:hover{background:#fff;color:#141414}
 
 #top{display:contents}.note{background:#141414;color:#fff;font-size:14px;padding:8px var(--gut);margin:0;max-width:none}
