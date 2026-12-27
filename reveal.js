@@ -5,7 +5,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const seen = new IntersectionObserver((entries) => {
     for (const e of entries) {
       const pop = waiting.get(e.target)
-      if (!pop || (!e.isIntersecting && e.boundingClientRect.top > 0)) continue
+      // Thẻ nằm trong danh sách đang đóng chưa có kích thước: chờ tới khi danh sách mở.
+      if (!pop || !e.boundingClientRect.height || (!e.isIntersecting && e.boundingClientRect.top > 0)) continue
       seen.unobserve(e.target)
       waiting.delete(e.target)
       if (!e.isIntersecting) { pop.finish(); continue }

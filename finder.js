@@ -16,9 +16,32 @@
         if (hit) { any = true; found.add(li.querySelector('a').getAttribute('href')) }
       }
       section.hidden = !any
+      const list = section.querySelector('details.list')
+      if (list) list.open = Boolean(words.length || place || state)
     }
     box.querySelector('[role=status]').textContent = !words.length && !place && !state ? '' : found.size ? input.dataset.some.replace('{n}', found.size) : input.dataset.none
   }
+  // Liên kết tới một mục đang đóng (chấm trên bản đồ, địa chỉ có #) thì mở mục đó. Bản đồ các đội chỉ mở một thành phố mỗi lần.
+  const reveal = (id) => {
+    const el = id ? document.getElementById(id) : null
+    if (el?.matches('details')) { el.open = true; return el }
+    el?.closest('details')?.setAttribute('open', '')
+  }
+  addEventListener('click', (e) => {
+    const pin = e.target.closest?.('.homes .pin')
+    if (!pin) return
+    e.preventDefault()
+    e.stopPropagation()
+    reveal(pin.dataset.city)?.scrollIntoView({ block: 'nearest' })
+  }, true)
+  addEventListener('toggle', (e) => {
+    const box = e.target
+    if (!box.matches?.('details')) return
+    if (box.open && box.parentElement.matches('.places')) { for (const x of box.parentElement.children) if (x !== box) x.open = false }
+    // Đóng một danh sách dài khi đang ở giữa danh sách: đưa trang về nút vừa bấm.
+    if (!box.open && box.matches('.list') && box.getBoundingClientRect().top < 0) box.scrollIntoView()
+  }, true)
+  reveal(decodeURIComponent(location.hash.slice(1)))
   const press = (box, k, value) => { for (const b of box.querySelectorAll(`[data-${k}]`)) b.setAttribute('aria-pressed', String(b.dataset[k] === value)) }
   addEventListener('input', (e) => { const box = e.target.closest?.('[data-finder]'); if (box) apply(box) })
   addEventListener('click', (e) => {
