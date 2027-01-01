@@ -289,6 +289,6 @@ main>.tagged{overflow:visible;margin-top:calc(var(--space) + 30px)}.tagged .tag{
 main:has(>.trio) .cards{gap:clamp(20px,2.6vw,40px)}
 main:has(>.trio) .annual{grid-template-columns:repeat(3,1fr);align-items:start}.trio~.band .annual .card.post{min-height:0}.trio~.band .annual .card.post h3{font-size:clamp(18px,1.5vw,21px);line-height:1.35}.trio~.band .annual .card.post p{font-size:15px;line-height:1.7}
 @media(max-width:700px){main:has(>.trio) .annual,main>.trio{grid-template-columns:1fr}.tagged .tag{width:92px;height:92px;top:-46px;font-size:18px}.say{padding-bottom:44px}}
+.tagged .tag{white-space:nowrap}.tagged .tag:lang(ja){font-size:15px;padding:0}@media(max-width:700px){.tagged .tag:lang(ja){font-size:13px}}
 
 #top{display:contents}.note{background:#141414;color:#fff;font-size:14px;padding:8px var(--gut);margin:0;max-width:none}
-.tagged .tag{white-space:nowrap}.tagged .tag:lang(ja){font-size:15px;padding:0}@media(max-width:700px){.tagged .tag:lang(ja){font-size:13px}}
